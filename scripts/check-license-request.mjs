@@ -213,6 +213,17 @@ test('verify route rate-limits, then validates, and keeps the lookup responses',
   assert.match(src, /license_key=eq\.\$\{encodeURIComponent\(parsed\.lookup\.licenseKey\)\}/)
   assert.match(src, /email=eq\.\$\{encodeURIComponent\(parsed\.lookup\.email\)\}&order=created_at\.desc/)
   assert.match(src, /return NextResponse\.json\(\{ found: false, error: "No purchase found" \}, \{ status: 404 \}\)/)
+
+  // Email-only lookups: keys are emailed, never returned, and the answer is the
+  // same whether or not the address has purchases.
+  assert.match(src, /const EMAIL_LOOKUP_MESSAGE = "If that email has a purchase, we've sent the license key to it\."/)
+  assert.match(src, /return NextResponse\.json\(\{ ok: true, message: EMAIL_LOOKUP_MESSAGE \}\)/)
+  const emailBranch = src.slice(src.indexOf('if (parsed.lookup.by === "email")'), src.indexOf('if (purchases.length === 0)'))
+  assert.ok(emailBranch.length > 0)
+  assert.equal(emailBranch.match(/NextResponse\.json\(/g)?.length, 1)
+  assert.equal(emailBranch.includes('found'), false)
+  assert.match(emailBranch, /after\(\(\) => sendLicenseLookupEmail\(/)
+  assert.ok(src.indexOf('by === "email"') < src.indexOf('found: true, purchases'))
   assert.match(src, /return NextResponse\.json\(\{ found: true, purchases: docTypes \}\)/)
   assert.match(src, /error: "Verification failed"/)
 

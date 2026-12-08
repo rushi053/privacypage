@@ -141,7 +141,16 @@ export default function Home() {
         body: JSON.stringify(isEmail ? { email: restoreInput } : { licenseKey: restoreInput }),
       });
       const data = await res.json();
-      if (data.found) {
+      if (isEmail && res.ok && data.ok) {
+        // Email lookups never return keys; they are emailed to the address.
+        setRestoreStatus(
+          typeof data.message === "string"
+            ? data.message
+            : "If that email has a purchase, we've sent the license key to it."
+        );
+      } else if (res.status === 429 || res.status === 400) {
+        setRestoreStatus(typeof data.message === "string" ? data.message : typeof data.error === "string" ? data.error : "Something went wrong. Please try again.");
+      } else if (data.found) {
         for (const p of data.purchases) {
           if (p.docType === "bundle") {
             localStorage.setItem("privacypage_bundle_unlocked", "true");
@@ -543,7 +552,7 @@ export default function Home() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 px-4" onClick={() => setShowRestore(false)} role="dialog" aria-modal="true">
           <div className="bg-white border border-ink/10 rounded-[8px] p-6 md:p-8 max-w-[400px] w-full" onClick={(e) => e.stopPropagation()}>
             <h3 className="font-display text-[24px] mb-2">Restore a purchase</h3>
-            <p className="text-[14px] text-ink/70 mb-6">Enter your license key or the email you paid with.</p>
+            <p className="text-[14px] text-ink/70 mb-6">Enter your license key, or the email you paid with and we'll email the key to it.</p>
             <input
               type="text"
               value={restoreInput}
@@ -552,7 +561,7 @@ export default function Home() {
               className="w-full h-12 border border-ink/15 rounded-[8px] px-4 text-[16px] font-mono placeholder-ink/40 focus:outline-none focus:border-seal mb-4"
             />
             {restoreStatus && (
-              <p className={`text-[14px] mb-4 ${restoreStatus.includes("restored") ? "text-seal" : "text-red-700"}`}>{restoreStatus}</p>
+              <p className={`text-[14px] mb-4 ${restoreStatus.includes("restored") || restoreStatus.includes("sent the license key") ? "text-seal" : "text-red-700"}`}>{restoreStatus}</p>
             )}
             <div className="flex gap-2">
               <button onClick={handleRestore} disabled={!restoreInput.trim() || restoreLoading} className="flex-1 h-12 bg-seal hover:bg-seal-dark disabled:opacity-40 text-white rounded-[8px] text-[16px] font-medium">

@@ -1,7 +1,10 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
+import { sendLicenseLookupEmail } from "@/lib/email";
 import { readLicenseRequest } from "@/lib/license-request";
 import { checkLicenseVerifyRateLimit, getClientIp } from "@/lib/rate-limit";
 import { sbSelect } from "@/lib/supabase-server";
+
+const EMAIL_LOOKUP_MESSAGE = "If that email has a purchase, we've sent the license key to it.";
 
 export async function POST(req: NextRequest) {
   if (!(await checkLicenseVerifyRateLimit(getClientIp(req)))) {
@@ -30,6 +33,19 @@ export async function POST(req: NextRequest) {
       "purchases",
       query
     );
+
+    if (parsed.lookup.by === "email") {
+      // Email-only lookups never return keys: anyone can type an address, so
+      // the keys go to that address and the response is identical whether or
+      // not it has purchases. The send runs after the response so timing
+      // does not give the answer away either.
+      if (purchases.length > 0) {
+        const email = parsed.lookup.email;
+        const toSend = purchases.map((p) => ({ docType: p.doc_type, licenseKey: p.license_key }));
+        after(() => sendLicenseLookupEmail({ to: email, purchases: toSend }));
+      }
+      return NextResponse.json({ ok: true, message: EMAIL_LOOKUP_MESSAGE });
+    }
 
     if (purchases.length === 0) {
       return NextResponse.json({ found: false, error: "No purchase found" }, { status: 404 });
