@@ -14,7 +14,7 @@ import { PRICING } from "@/lib/currency";
 export const metadata: Metadata = {
   title: "PrivacyPage — Privacy Policy Generator for Apps | Free, No Signup",
   description:
-    "Generate privacy policies, terms of service, and legal docs for your app in 60 seconds. Free preview, no signup. GDPR, CCPA & App Store compliant. One-time payment, not subscription.",
+    "Generate privacy policies, terms of service, and legal docs for your app in 60 seconds. Free preview, no signup. Helps you draft privacy policies for GDPR, CCPA and App Store requirements. One-time payment, not subscription.",
   keywords: [
     "privacy policy generator",
     "free privacy policy generator",
@@ -47,9 +47,9 @@ export const metadata: Metadata = {
     },
   },
     openGraph: {
-    title: "PrivacyPage — Privacy Policy Generator for Apps (Free, No Signup)",
+    title: "PrivacyPage — Privacy Policy Generator for Apps (Free Preview, No Signup)",
     description:
-      "Generate privacy policies and legal docs for your app in 60 seconds. Free preview. One-time payment, not subscription. GDPR & CCPA compliant.",
+      "Generate privacy policies and legal docs for your app in 60 seconds. Free preview. One-time payment, not subscription. Helps you draft privacy policies for GDPR and CCPA.",
     url: "https://privacypage.io",
     siteName: "PrivacyPage",
     type: "website",
@@ -96,7 +96,7 @@ const softwareSchema = {
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "url": "https://privacypage.io",
-  "description": "Generate professional privacy policies, terms of service, EULAs, and more in 60 seconds. GDPR & CCPA compliant. Free preview, one-time payment.",
+  "description": "Generate privacy policies, terms of service, EULAs, and more in 60 seconds. Helps you draft privacy policies for GDPR and CCPA. Free preview, one-time payment.",
   "offers": [
     {
       "@type": "Offer",
@@ -122,7 +122,7 @@ const softwareSchema = {
       }
     ])
   ],
-  "featureList": ["Privacy Policy Generator", "Terms of Service Generator", "EULA Generator", "Cookie Policy Generator", "Disclaimer Generator", "GDPR Compliant", "CCPA Compliant"]
+  "featureList": ["Privacy Policy Generator", "Terms of Service Generator", "EULA Generator", "Cookie Policy Generator", "Disclaimer Generator", "GDPR Privacy Policy Drafting", "CCPA Privacy Policy Drafting"]
 };
 
 export default function RootLayout({

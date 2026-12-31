@@ -30,7 +30,7 @@ export function SeoPageShell({ children }: { children: React.ReactNode }) {
               href="/#generate"
               className="inline-flex items-center justify-center h-11 px-4 rounded-[8px] bg-seal text-white text-[14px] font-medium hover:bg-seal-dark"
             >
-              Generate free
+              Preview free
             </Link>
           </nav>
         </div>

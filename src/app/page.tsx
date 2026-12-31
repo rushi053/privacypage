@@ -284,7 +284,7 @@ export default function Home() {
               <a key={l.href} href={l.href} className="h-10 inline-flex items-center px-4 text-[14px] text-ink/70 hover:text-ink rounded-[8px] transition-colors">{l.label}</a>
             ))}
             <button onClick={() => setShowRestore(true)} className="h-10 px-4 text-[14px] text-ink/70 hover:text-ink rounded-[8px] transition-colors">Restore purchase</button>
-            <a href="#generate" className="ml-2 h-10 inline-flex items-center px-4 text-[14px] bg-seal hover:bg-seal-dark text-white rounded-[8px] font-medium transition-colors">Generate free</a>
+            <a href="#generate" className="ml-2 h-10 inline-flex items-center px-4 text-[14px] bg-seal hover:bg-seal-dark text-white rounded-[8px] font-medium transition-colors">Preview free</a>
           </div>
           <button aria-label={mobileMenuOpen ? "Close menu" : "Open menu"} className="md:hidden w-12 h-12 -mr-2 flex items-center justify-center text-ink/70" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
             {mobileMenuOpen ? <CloseIcon className="w-6 h-6" /> : <MenuIcon className="w-6 h-6" />}
@@ -296,7 +296,7 @@ export default function Home() {
               <a key={l.href} href={l.href} onClick={() => setMobileMenuOpen(false)} className="h-12 flex items-center text-[16px] text-ink/80">{l.label}</a>
             ))}
             <button onClick={() => { setShowRestore(true); setMobileMenuOpen(false); }} className="h-12 text-left text-[16px] text-ink/80">Restore purchase</button>
-            <a href="#generate" onClick={() => setMobileMenuOpen(false)} className="h-12 mt-2 flex items-center justify-center bg-seal text-white rounded-[8px] text-[16px] font-medium">Generate free</a>
+            <a href="#generate" onClick={() => setMobileMenuOpen(false)} className="h-12 mt-2 flex items-center justify-center bg-seal text-white rounded-[8px] text-[16px] font-medium">Preview free</a>
           </div>
         )}
       </nav>
@@ -314,7 +314,7 @@ export default function Home() {
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <a href="#generate" className="h-12 inline-flex items-center gap-2 px-6 bg-seal hover:bg-seal-dark text-white rounded-[8px] text-[16px] font-medium transition-colors">
-                Generate free <ArrowRightIcon />
+                Preview free <ArrowRightIcon />
               </a>
               <a href="#pricing" className="h-12 inline-flex items-center px-4 text-[16px] text-ink/70 hover:text-ink underline underline-offset-4 decoration-ink/20">
                 {pricing ? `${pricing.singleDisplay} once to unlock` : "See pricing"}
@@ -506,7 +506,7 @@ export default function Home() {
           <h2 className="font-display text-[32px] md:text-[40px] leading-[1.15] tracking-[-0.01em] mb-4">Your app is ready. Are its documents?</h2>
           <p className="font-doc text-[18px] text-ink/70 mb-8">Free to preview. No account needed.</p>
           <a href="#generate" className="h-12 inline-flex items-center gap-2 px-6 bg-seal hover:bg-seal-dark text-white rounded-[8px] text-[16px] font-medium transition-colors">
-            Generate free <ArrowRightIcon />
+            Preview free <ArrowRightIcon />
           </a>
         </div>
       </section>
