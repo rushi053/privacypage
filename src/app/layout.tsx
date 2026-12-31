@@ -12,7 +12,7 @@ const fMono = Geist_Mono({ subsets: ["latin"], variable: "--f-mono", display: "s
 import { PRICING } from "@/lib/currency";
 
 export const metadata: Metadata = {
-  title: "PrivacyPage — Privacy Policy Generator for Apps | Free, No Signup",
+  title: "PrivacyPage — Privacy Policy Generator for Apps | Free Preview, No Signup",
   description:
     "Generate privacy policies, terms of service, and legal docs for your app in 60 seconds. Free preview, no signup. Helps you draft privacy policies for GDPR, CCPA and App Store requirements. One-time payment, not subscription.",
   keywords: [
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "PrivacyPage — Privacy Policy Generator (Free, No Signup)",
+    title: "PrivacyPage — Privacy Policy Generator (Free Preview, No Signup)",
     description:
       "Generate privacy policies, ToS, EULA, and more in 60 seconds. One-time payment, not subscription.",
   },

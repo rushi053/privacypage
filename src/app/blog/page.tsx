@@ -61,7 +61,7 @@ export default function BlogPage() {
 
       <div className="mb-16 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[8px] border border-[#16181D]/10 bg-white p-6">
         <p className="text-[16px] leading-[1.5]">
-          <span className="font-medium">Need a privacy policy?</span> Generate one for free in 60 seconds.
+          <span className="font-medium">Need a privacy policy?</span> Preview one free in 60 seconds.
         </p>
         <Link href="/#generate" className="inline-flex items-center justify-center h-12 px-6 rounded-[8px] bg-[#0F5C63] text-white text-[16px] font-medium hover:bg-[#0B4A50] shrink-0">
           Preview free
