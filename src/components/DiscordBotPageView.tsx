@@ -232,7 +232,7 @@ export function DiscordBotPageView({ page }: { page: PlatformPage }) {
             <p className="font-[family-name:var(--f-mono)] text-[14px] text-[#0F5C63] mb-6">{page.storeRule.store} · Platform guide</p>
             <h1 className="font-[family-name:var(--f-display)] text-[40px] md:text-[56px] leading-[1.1] tracking-[-0.02em] mb-8">{page.h1}</h1>
             <p className="font-[family-name:var(--f-doc)] text-[20px] leading-[1.6] text-[#16181D]/85 max-w-[640px]">{page.answer}</p>
-            <p className="mt-6 font-[family-name:var(--f-ui)] text-[14px] text-[#16181D]/60">Updated {page.storeRule.verifiedOn}.{' '}Sources checked against Discord’s developer docs and policies.</p>
+            <p className="mt-6 font-[family-name:var(--f-ui)] text-[14px] text-[#16181D]/60">Last updated 31 December 2026.{' '}Sources checked against Discord’s developer docs and policies.</p>
             <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-[family-name:var(--f-ui)] text-[14px]">
               <a href="#requirements" className={linkCls}>Requirements</a>
               <a href="#examples" className={linkCls}>Examples</a>
