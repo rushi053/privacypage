@@ -128,7 +128,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'gdpr-privacy-policy-template-2026',
     title: 'GDPR Privacy Policy Template — Free Generator (2026)',
-    description: 'Everything you need to know about GDPR privacy policy requirements in 2026. Preview a GDPR-ready privacy policy free, generated in seconds.',
+    description: 'Everything you need to know about GDPR privacy policy requirements in 2026. Preview a privacy policy written for GDPR free, generated in seconds.',
     date: '2026-01-25',
     readTime: '7 min read',
     keywords: ['GDPR privacy policy template', 'GDPR compliant privacy policy', 'privacy policy generator GDPR', 'GDPR privacy policy example', 'GDPR requirements 2026'],
@@ -228,7 +228,7 @@ export const blogPosts: BlogPost[] = [
 <li><strong>Contact & Complaints</strong> — How to reach you and supervisory authorities</li>
 </ol>
 
-<h2>Generate a GDPR-Ready Privacy Policy (Free Preview)</h2>
+<h2>Generate a Privacy Policy for GDPR (Free Preview)</h2>
 
 <p>Creating a GDPR-compliant privacy policy from scratch requires deep knowledge of EU privacy law. PrivacyPage simplifies this — answer a few questions about your app or website, and we generate a privacy policy built around GDPR's disclosure requirements in seconds.</p>
 
@@ -915,7 +915,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'privacy-policy-generator-shopify',
-    title: 'Privacy Policy Generator for Shopify (Free, No Signup Required)',
+    title: 'Privacy Policy Generator for Shopify (Free Preview, No Signup Required)',
     description: 'Complete guide to creating a privacy policy for your Shopify store. Free preview, covers GDPR & CCPA disclosures, copy-paste ready in 60 seconds.',
     date: '2026-02-15',
     readTime: '8 min read',
@@ -1588,7 +1588,7 @@ export const blogPosts: BlogPost[] = [
     readTime: '8 min read',
     keywords: ['app store rejection privacy policy', 'app rejected privacy policy', 'apple app store privacy policy rejection', 'google play store privacy policy', 'app store privacy requirements'],
     content: `
-<p>You spent months building your app, submitted it to the App Store or Play Store, and… rejected. Reason: "Missing or incomplete privacy policy." Frustrating, but fixable. In this guide, we'll show you exactly what Apple and Google require, how to generate a compliant privacy policy in under an hour, and how to resubmit successfully.</p>
+<p>You spent months building your app, submitted it to the App Store or Play Store, and… rejected. Reason: "Missing or incomplete privacy policy." Frustrating, but fixable. In this guide, we'll show you exactly what Apple and Google require, how to generate a privacy policy that covers what they ask for in under an hour, and how to resubmit successfully.</p>
 
 <h2>Why Apps Get Rejected for Privacy Policy Issues</h2>
 
@@ -2342,7 +2342,7 @@ export const blogPosts: BlogPost[] = [
 
 <h3>Use a Generator to Save Time</h3>
 
-<p>Writing a policy that covers both GDPR and CCPA from scratch takes hours. <a href="https://privacypage.io/#generate">PrivacyPage</a> generates a unified policy that covers both — just answer a few questions about your app or website, and it produces a compliant document in 60 seconds.</p>
+<p>Writing a policy that covers both GDPR and CCPA from scratch takes hours. <a href="https://privacypage.io/#generate">PrivacyPage</a> generates a unified policy that covers both — just answer a few questions about your app or website, and it drafts your policy in 60 seconds. Check it matches what your app actually does before you publish.</p>
 
 <h2>FAQ</h2>
 

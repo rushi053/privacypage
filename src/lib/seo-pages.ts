@@ -80,7 +80,7 @@ export const builderPages: BuilderPage[] = [
     h1: 'Privacy Policy Generator for Lovable Apps',
     metaTitle: 'Privacy Policy Generator for Lovable Apps | PrivacyPage',
     metaDescription:
-      `Generate a privacy policy for your Lovable app in 60 seconds. Covers Supabase auth, Stripe, AI APIs. GDPR & App Store ready. Free preview, ${PRICE.single} once.`,
+      `Generate a privacy policy for your Lovable app in 60 seconds. Covers Supabase auth, Stripe, AI APIs, plus GDPR and App Store disclosures. Free preview, ${PRICE.single} once.`,
     keyword: 'privacy policy generator for lovable apps',
     tagline:
       'You shipped an app with Lovable. Now get the legal doc it needs — in 60 seconds, free to preview.',
