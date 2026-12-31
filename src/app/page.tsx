@@ -314,7 +314,7 @@ export default function Home() {
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <a href="#generate" className="h-12 inline-flex items-center gap-2 px-6 bg-seal hover:bg-seal-dark text-white rounded-[8px] text-[16px] font-medium transition-colors">
-                Generate free <ArrowRightIcon />
+                Preview free <ArrowRightIcon />
               </a>
               <a href="#pricing" className="h-12 inline-flex items-center px-4 text-[16px] text-ink/70 hover:text-ink underline underline-offset-4 decoration-ink/20">
                 {pricing ? `${pricing.singleDisplay} once to unlock` : "See pricing"}
@@ -506,7 +506,7 @@ export default function Home() {
           <h2 className="font-display text-[32px] md:text-[40px] leading-[1.15] tracking-[-0.01em] mb-4">Your app is ready. Are its documents?</h2>
           <p className="font-doc text-[18px] text-ink/70 mb-8">Free to preview. No account needed.</p>
           <a href="#generate" className="h-12 inline-flex items-center gap-2 px-6 bg-seal hover:bg-seal-dark text-white rounded-[8px] text-[16px] font-medium transition-colors">
-            Generate free <ArrowRightIcon />
+            Preview free <ArrowRightIcon />
           </a>
         </div>
       </section>
