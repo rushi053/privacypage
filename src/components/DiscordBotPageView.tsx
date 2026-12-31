@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { ClauseShell } from '@/components/ClauseShell'
 import { Placeholders, FlatSidebarCard } from '@/components/GuideVisuals'
-import { GuideTableLabel, guideTable } from '@/components/GuideTable'
 import { cloneElement, isValidElement, type ReactNode } from 'react'
 import type { PlatformPage } from '@/lib/platforms'
 
@@ -260,18 +259,18 @@ export function DiscordBotPageView({ page }: { page: PlatformPage }) {
 
         <Clause n="2" id="data" title="What data should a Discord bot privacy policy disclose?">
           <p>List the data your bot actually accesses, stores and shares, and why. A bot can receive data through the OAuth2 scopes it requests and the Gateway intents it enables, but receiving data is not the same as storing it, so describe what your bot really does with each kind.</p>
-          <div className={guideTable.wrapper}>
-            <table role="table" className={guideTable.table + ' sm:min-w-[720px]'}>
-              <thead role="rowgroup" className={guideTable.head}>
+          <div className="sm:overflow-x-auto sm:rounded-[8px] sm:border sm:border-[#16181D]/10 sm:bg-white">
+            <table role="table" className="block w-full sm:table sm:min-w-[720px] text-left font-[family-name:var(--f-ui)] text-[14px] leading-[1.5]">
+              <thead role="rowgroup" className="hidden sm:table-header-group text-[#16181D]/60">
                 <tr role="row">{DATA_COLUMNS.map((c, i) => <th role="columnheader" key={c} className={'p-4 font-medium' + (i === 3 ? ' whitespace-nowrap' : '') + (i === 1 ? ' [overflow-wrap:anywhere]' : '')}>{c}</th>)}</tr>
               </thead>
-              <tbody role="rowgroup" className={guideTable.body}>
+              <tbody role="rowgroup" className="block space-y-4 sm:table-row-group sm:space-y-0">
                 {DATA_ROWS.map((r) => (
-                  <tr role="row" key={r.access} className={guideTable.row}>
-                    <td role="cell" className="block p-4 border-b border-[#16181D]/10 sm:border-b-0 sm:table-cell text-[16px] sm:text-[14px] font-medium">{r.access}</td>
-                    <td role="cell" className={guideTable.cell + ' sm:w-[20%] sm:[overflow-wrap:anywhere]'}><GuideTableLabel>{DATA_COLUMNS[1]}</GuideTableLabel>{r.data}</td>
-                    <td role="cell" className={guideTable.cell}><GuideTableLabel>{DATA_COLUMNS[2]}</GuideTableLabel>{r.write}</td>
-                    <td role="cell" className={guideTable.cell + ' sm:w-[1%] sm:whitespace-nowrap'}><GuideTableLabel>{DATA_COLUMNS[3]}</GuideTableLabel><Source href={r.href} inline /></td>
+                  <tr role="row" key={r.access} className="block rounded-[8px] border border-[#16181D]/10 bg-white sm:table-row sm:rounded-none sm:border-0 sm:border-t align-top">
+                    <th role="rowheader" scope="row" className="block p-4 border-b border-[#16181D]/10 sm:border-b-0 sm:table-cell text-[16px] sm:text-[14px] font-medium text-left">{r.access}</th>
+                    <td role="cell" className={'block p-4 sm:table-cell sm:w-[20%] sm:[overflow-wrap:anywhere]'}><div className="mb-2 font-medium text-[#16181D]/60 sm:hidden">{DATA_COLUMNS[1]}</div>{r.data}</td>
+                    <td role="cell" className="block p-4 sm:table-cell"><div className="mb-2 font-medium text-[#16181D]/60 sm:hidden">{DATA_COLUMNS[2]}</div>{r.write}</td>
+                    <td role="cell" className={'block p-4 sm:table-cell sm:w-[1%] sm:whitespace-nowrap'}><div className="mb-2 font-medium text-[#16181D]/60 sm:hidden">{DATA_COLUMNS[3]}</div><Source href={r.href} inline /></td>
                   </tr>
                 ))}
               </tbody>
