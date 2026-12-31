@@ -139,7 +139,7 @@ export const builderPages: BuilderPage[] = [
     ],
     relatedBlog: [
       { href: '/blog/how-to-add-privacy-policy-app-store', label: 'How to Add a Privacy Policy to Your App Store Listing' },
-      { href: '/blog/free-privacy-policy-generator', label: 'Free Privacy Policy Generator: 2026 Guide' },
+      { href: '/blog/free-privacy-policy-generator', label: 'Privacy Policy Generator: 2026 Guide (Free Preview)' },
     ],
   },
   {
@@ -207,7 +207,7 @@ export const builderPages: BuilderPage[] = [
     ],
     relatedBlog: [
       { href: '/blog/app-store-rejection-privacy-policy', label: 'App Store Rejected for Privacy Policy? How to Fix It Fast' },
-      { href: '/blog/free-privacy-policy-generator-ios-apps', label: 'Free Privacy Policy Generator for iOS Apps' },
+      { href: '/blog/free-privacy-policy-generator-ios-apps', label: 'Privacy Policy Generator for iOS Apps (Free Preview)' },
     ],
   },
   {
@@ -274,7 +274,7 @@ export const builderPages: BuilderPage[] = [
       },
     ],
     relatedBlog: [
-      { href: '/blog/free-privacy-policy-generator', label: 'Free Privacy Policy Generator: 2026 Guide' },
+      { href: '/blog/free-privacy-policy-generator', label: 'Privacy Policy Generator: 2026 Guide (Free Preview)' },
       { href: '/blog/gdpr-vs-ccpa-difference-developers', label: 'GDPR vs CCPA: What Developers Actually Need to Know' },
     ],
   },
@@ -410,8 +410,8 @@ export const builderPages: BuilderPage[] = [
       },
     ],
     relatedBlog: [
-      { href: '/blog/free-privacy-policy-generator', label: 'Free Privacy Policy Generator: 2026 Guide' },
-      { href: '/blog/free-terms-of-service-generator', label: 'Free Terms of Service Generator' },
+      { href: '/blog/free-privacy-policy-generator', label: 'Privacy Policy Generator: 2026 Guide (Free Preview)' },
+      { href: '/blog/free-terms-of-service-generator', label: 'Terms of Service Generator (Free Preview)' },
     ],
   },
 ]
@@ -484,7 +484,7 @@ export const competitorPages: CompetitorPage[] = [
     callout: {
       text: 'Want the deeper dive? We wrote a full guide on switching from Termly, including a step-by-step migration.',
       href: '/blog/termly-alternative-free',
-      linkLabel: 'Read: Termly Alternative — Free Privacy Policy Generator',
+      linkLabel: 'Read: Termly Alternative — Privacy Policy Generator (Free Preview)',
     },
     faqs: [
       {
@@ -505,8 +505,8 @@ export const competitorPages: CompetitorPage[] = [
       },
     ],
     relatedBlog: [
-      { href: '/blog/termly-alternative-free', label: 'Termly Alternative — Free Privacy Policy Generator (No Subscription)' },
-      { href: '/blog/free-privacy-policy-generator', label: 'Free Privacy Policy Generator: 2026 Guide' },
+      { href: '/blog/termly-alternative-free', label: 'Termly Alternative — Privacy Policy Generator (Free Preview, No Subscription)' },
+      { href: '/blog/free-privacy-policy-generator', label: 'Privacy Policy Generator: 2026 Guide (Free Preview)' },
     ],
   },
   {
@@ -590,8 +590,8 @@ export const competitorPages: CompetitorPage[] = [
       },
     ],
     relatedBlog: [
-      { href: '/blog/free-privacy-policy-generator', label: 'Free Privacy Policy Generator: 2026 Guide' },
-      { href: '/blog/free-terms-of-service-generator', label: 'Free Terms of Service Generator' },
+      { href: '/blog/free-privacy-policy-generator', label: 'Privacy Policy Generator: 2026 Guide (Free Preview)' },
+      { href: '/blog/free-terms-of-service-generator', label: 'Terms of Service Generator (Free Preview)' },
     ],
   },
   {
@@ -675,7 +675,7 @@ export const competitorPages: CompetitorPage[] = [
       },
     ],
     relatedBlog: [
-      { href: '/blog/free-privacy-policy-generator-ios-apps', label: 'Free Privacy Policy Generator for iOS Apps' },
+      { href: '/blog/free-privacy-policy-generator-ios-apps', label: 'Privacy Policy Generator for iOS Apps (Free Preview)' },
       { href: '/blog/how-to-add-privacy-policy-app-store', label: 'How to Add a Privacy Policy to Your App Store Listing' },
     ],
   },
@@ -760,7 +760,7 @@ export const competitorPages: CompetitorPage[] = [
       },
     ],
     relatedBlog: [
-      { href: '/blog/free-privacy-policy-generator', label: 'Free Privacy Policy Generator: 2026 Guide' },
+      { href: '/blog/free-privacy-policy-generator', label: 'Privacy Policy Generator: 2026 Guide (Free Preview)' },
       { href: '/blog/gdpr-privacy-policy-template-2026', label: 'GDPR Privacy Policy Template (2026)' },
     ],
   },
@@ -845,7 +845,7 @@ export const competitorPages: CompetitorPage[] = [
       },
     ],
     relatedBlog: [
-      { href: '/blog/free-privacy-policy-generator', label: 'Free Privacy Policy Generator: 2026 Guide' },
+      { href: '/blog/free-privacy-policy-generator', label: 'Privacy Policy Generator: 2026 Guide (Free Preview)' },
       { href: '/blog/cookie-policy-guide', label: 'Cookie Policy Guide: Do You Need One?' },
     ],
   },
@@ -997,7 +997,7 @@ export const regulationPages: RegulationPage[] = [
     ],
     relatedBlog: [
       { href: '/blog/gdpr-vs-ccpa-difference-developers', label: 'GDPR vs CCPA: What Developers Actually Need to Know' },
-      { href: '/blog/free-privacy-policy-generator', label: 'Free Privacy Policy Generator: 2026 Guide' },
+      { href: '/blog/free-privacy-policy-generator', label: 'Privacy Policy Generator: 2026 Guide (Free Preview)' },
     ],
   },
   {
