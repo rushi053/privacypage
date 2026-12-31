@@ -39,44 +39,44 @@ type Row = { access: string; data: string; write: string; href: string }
 const DATA_ROWS: Row[] = [
   {
     access: 'OAuth2 scope: identify',
-    data: 'Lets the app read the user object from /users/@me, without the email address.',
-    write: 'That you receive basic profile details, such as the username and user ID, and why.',
+    data: 'The user object from /users/@me, without the email address.',
+    write: 'Basic profile details, such as username and user ID, and why.',
     href: SRC.oauth2,
   },
   {
     access: 'OAuth2 scope: email',
-    data: 'Lets /users/@me also return the user’s email address.',
-    write: 'That you receive email addresses, what you use them for, and how long you keep them.',
+    data: 'The user’s email address, also from /users/@me.',
+    write: 'Email addresses, what you use them for, and how long you keep them.',
     href: SRC.oauth2,
   },
   {
     access: 'OAuth2 scope: guilds',
-    data: 'Lets /users/@me/guilds return basic information about the servers the user is in.',
-    write: 'That you receive a list of the user’s servers, and why your bot needs it.',
+    data: 'Basic information about the user’s servers, from /users/@me/guilds.',
+    write: 'The list of the user’s servers, and why your bot needs it.',
     href: SRC.oauth2,
   },
   {
     access: 'Privileged intent: MESSAGE_CONTENT',
     data: 'Message content fields such as content, embeds, attachments, components and poll. Without it, those fields are empty, with a few exceptions.',
-    write: 'That your bot reads message content, which messages it reads, what it does with them, and whether it stores them.',
+    write: 'That your bot reads message content, which messages, what it does with them, and whether it stores them.',
     href: SRC.gateway,
   },
   {
     access: 'Privileged intent: GUILD_MEMBERS',
     data: 'Server member events, such as members joining, updating their profile or leaving, and the ability to request member lists.',
-    write: 'That you receive member data, which events you use, and whether you store it.',
+    write: 'Member data, which events you use, and whether you store it.',
     href: SRC.intents,
   },
   {
     access: 'Privileged intent: GUILD_PRESENCES',
     data: 'Presence update events: when users come online, go offline, or update their status or activity.',
-    write: 'That you receive presence or status data, and what your bot does with it.',
+    write: 'Presence or status data, and what your bot does with it.',
     href: SRC.intents,
   },
   {
     access: 'IDs, logs and hosting (depends on your bot)',
     data: 'Not a Discord permission. Many bots keep user, server or channel IDs for settings, write logs, or run on a hosting provider.',
-    write: 'Only what your bot actually stores: which IDs, what goes into logs, how long they are kept, and which hosting or database provider holds them.',
+    write: 'Only what your bot stores: which IDs, what goes into logs, how long they’re kept, and which hosting or database provider holds them.',
     href: SRC.terms,
   },
 ]
@@ -228,7 +228,7 @@ export function DiscordBotPageView({ page }: { page: PlatformPage }) {
           <p className="text-[14px] font-[family-name:var(--f-ui)] text-[#16181D]/60">{page.storeRule.title}</p>
           <blockquote className="border-l-2 border-[#0F5C63] pl-6 italic">“{page.storeRule.quote}”</blockquote>
           <Sources hrefs={[SRC.terms]} />
-          <p>In short, the policy has to say what data your bot collects, how you use and share it with Discord and third parties, and how users can request deletion. The same section says “use” includes how you access, collect, store, retain, transmit and otherwise process data. You must keep a publicly available, up-to-date link to the policy in the Developer Portal and make it easily accessible to users from your bot.</p>
+          <p>The same section says “use” includes how you access, collect, store, retain, transmit and otherwise process data. You must keep a publicly available, up-to-date link to the policy in the Developer Portal and make it easily accessible to users from your bot.</p>
           <p>The Developer Terms also limit sharing: you may share API Data with a third party only with a service provider, where the law requires it, or when a user expressly directs you to. They also require you to delete API Data promptly in several cases, including when a user asks, which the <a href="#retention" className={linkCls}>retention and deletion section</a> covers.</p>
         </Clause>
 
@@ -249,7 +249,7 @@ export function DiscordBotPageView({ page }: { page: PlatformPage }) {
               </tbody>
             </table>
           </div>
-          <p>Only include the rows that apply to your bot. If your bot never asks for the email scope, or never enables a privileged intent, leave that data out rather than copying the whole table.</p>
+          <p>Only include the rows that apply to your bot. If your bot never asks for the email scope, or never enables a privileged intent, leave that data out.</p>
         </Clause>
 
         <Clause n="3" id="message-content" title="What can Discord bots do with message content?">
@@ -257,7 +257,7 @@ export function DiscordBotPageView({ page }: { page: PlatformPage }) {
           <Sources hrefs={[SRC.policy]} />
 
           <H3>What bots receive without the Message Content intent</H3>
-          <p>Without the Message Content intent, apps receive empty values in the content, embeds, attachments and components fields, and the poll field is left out. Discord’s docs list exceptions where a bot still gets message content:</p>
+          <p>Without the Message Content intent, apps receive empty values in the <a href={SRC.message} target="_blank" rel="noopener noreferrer" className={linkCls}>content, embeds, attachments and components fields</a>, and the poll field is left out. Discord’s docs list exceptions where a bot still gets message content:</p>
           <Bullets items={[
             'Messages your bot sends.',
             'Direct messages sent to your bot.',
@@ -269,15 +269,15 @@ export function DiscordBotPageView({ page }: { page: PlatformPage }) {
           <Sources hrefs={[SRC.gateway, SRC.message, SRC.alternatives]} />
 
           <H3>When Discord reviews privileged intents</H3>
-          <p>Discord has three privileged intents: GUILD_PRESENCES, GUILD_MEMBERS and MESSAGE_CONTENT. You enable the ones your bot needs on the Bot page of your app in the Developer Portal, and only if your use case requires them.</p>
+          <p>Discord has three privileged intents: GUILD_PRESENCES, GUILD_MEMBERS and MESSAGE_CONTENT. You enable the ones your bot needs on the Bot page of your app in the Developer Portal, and <a href={SRC.alternatives} target="_blank" rel="noopener noreferrer" className={linkCls}>only if your use case requires them</a>.</p>
           <p>Since 10 June 2026, review for continued access to privileged intents is based on users, not servers. Apps with fewer than 10,000 users can turn privileged intents on in the Developer Portal. Once an app reaches 10,000 users, counted as the unique users who can access it across all the servers it is installed in, it needs to apply for review, and apps granted access through review are asked to reapply every year. Discord says app verification and privileged intent review are now separate processes.</p>
-          <p>App verification is a different step. Discord’s help center says verification is required for an app to scale past 100 servers.</p>
+          <p>App verification is a different step. <a href={SRC.verification} target="_blank" rel="noopener noreferrer" className={linkCls}>Discord’s help center</a> says verification is required for an app to scale past 100 servers.</p>
           <Sources hrefs={[SRC.gateway, SRC.intentChanges, SRC.blog, SRC.verification]} />
         </Clause>
 
         <Clause n="4" id="third-parties" title="How to disclose AI providers and other third parties">
-          <p>Name the outside services that receive Discord data from your bot, such as your hosting provider, database and any AI service, and explain what is sent to each and why. The Developer Terms require your policy to describe how you share data with third parties, and they allow sharing with a service provider you use to develop or operate your bot.</p>
-          <p>If your bot sends a user’s message to an AI provider to generate a reply, say which provider receives it, what is sent, and what the provider may do with it under its own terms. Sending a message to an AI service to answer a user is different from using message content to train an AI model, which the Developer Policy restricts unless Discord gives express permission. Check your provider’s terms for how it handles and keeps the data you send.</p>
+          <p>Name the outside services that receive Discord data from your bot, such as your hosting provider, database and any AI service, and say what goes to each and why. The Developer Terms require your policy to describe how you share data with third parties, and they allow sharing with a service provider you use to develop or operate your bot.</p>
+          <p>If your bot sends a user’s message to an AI provider to generate a reply, name the provider, say what you send, and say what the provider may do with it under its own terms. Sending a message to an AI service to answer a user is different from using message content to train an AI model, which the Developer Policy restricts unless Discord gives express permission. Check your provider’s terms for how it handles and keeps the data you send.</p>
           <Sources hrefs={[SRC.terms, SRC.policy]} />
         </Clause>
 
@@ -325,12 +325,12 @@ export function DiscordBotPageView({ page }: { page: PlatformPage }) {
 
           <H3>Variation for a slash-command-only bot that stores no messages</H3>
           <Example label="§ 6.2 · Slash-command-only bot">
-            <p>[BOT NAME] works through slash commands. It does not use the Message Content intent and does not read or store message content. When you use a command, Discord sends the bot your user ID, the server and channel IDs, and the options you entered, which the bot uses to reply. The bot stores [WHAT IT STORES, FOR EXAMPLE SERVER SETTINGS LINKED TO THE SERVER ID / NOTHING]. To ask for deletion of any data linked to you, [HOW TO ASK] or contact [CONTACT EMAIL].</p>
+            <p>[BOT NAME] works through slash commands. It does not use the Message Content intent and does not read or store message content. When you use a command, Discord sends the bot your user ID, the server and channel IDs, and the options you entered, which the bot uses to reply. The bot stores [WHAT IT STORES, FOR EXAMPLE SERVER SETTINGS LINKED TO THE SERVER ID / NOTHING]. To ask for deletion of any data linked to you, [HOW TO ASK, FOR EXAMPLE RUN /COMMAND OR EMAIL CONTACT ADDRESS] or contact [CONTACT EMAIL].</p>
           </Example>
 
           <H3>Variation for a bot that sends messages to an AI provider</H3>
           <Example label="§ 6.3 · Bot that uses an AI provider">
-            <p>When you [HOW THE USER TRIGGERS IT, FOR EXAMPLE MENTION THE BOT OR USE /COMMAND], [BOT NAME] sends [WHAT IS SENT, FOR EXAMPLE THE TEXT OF YOUR MESSAGE] to [AI PROVIDER] to generate a reply. [AI PROVIDER] processes this data under its own terms, which say [HOW THE PROVIDER HANDLES AND KEEPS DATA]. We [STORE / DO NOT STORE] these messages, and we keep them for [RETENTION PERIOD OR RULE] if we do. We do not use message content to train AI models.</p>
+            <p>When you [HOW THE USER TRIGGERS IT, FOR EXAMPLE MENTION THE BOT OR USE /COMMAND], [BOT NAME] sends [WHAT IS SENT, FOR EXAMPLE THE TEXT OF YOUR MESSAGE] to [AI PROVIDER] to generate a reply. [AI PROVIDER] processes this data under its own terms, which say [HOW THE PROVIDER HANDLES AND KEEPS DATA]. We [STORE / DO NOT STORE] these messages, and we keep them for [RETENTION PERIOD OR RULE] if we do. We do not use message content to train AI models unless Discord gives express permission.</p>
           </Example>
 
           <Cta heading="Generate a privacy policy for your Discord bot" />
@@ -346,7 +346,7 @@ export function DiscordBotPageView({ page }: { page: PlatformPage }) {
         </Clause>
 
         <Clause n="8" id="terms-of-service" title="Discord bot privacy policy vs. terms of service">
-          <p>A privacy policy explains what data your bot collects and how you handle it. Terms of service set the rules for using your bot. They are separate documents. Discord’s Developer Terms require a privacy policy for every Application, while Discord’s App Discovery requirements ask for both a publicly available privacy policy and terms of service if you want your app to be eligible for discovery. If you need terms, see the <Link href="/blog/free-terms-of-service-generator" className={linkCls}>free terms of service generator</Link>.</p>
+          <p>A privacy policy explains what data your bot collects and how you handle it. Terms of service set the rules for using your bot. They are separate documents. Discord’s Developer Terms require a privacy policy for every Application, while <a href={SRC.discovery} target="_blank" rel="noopener noreferrer" className={linkCls}>Discord’s App Discovery requirements</a> ask for both a publicly available privacy policy and terms of service if you want your app to be eligible for discovery. If you need terms, see the <Link href="/blog/free-terms-of-service-generator" className={linkCls}>free terms of service generator</Link>.</p>
           <Sources hrefs={[SRC.terms, SRC.discovery]} />
         </Clause>
 
