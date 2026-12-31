@@ -83,7 +83,7 @@
     },
     {
       "q": "Is there a Discord-specific template?",
-      "a": "No. PrivacyPage generates a general app policy. Describe your bot’s scopes, intents, storage and third-party services when you answer the questions, and use the examples on this page to check what to include."
+      "a": "No. PrivacyPage generates a general app policy from fixed-choice questions, so you can't enter Discord scopes or intents there. Use the examples on this page to add your bot's scopes, intents, storage and third-party services."
     }
   ],
   "related": [

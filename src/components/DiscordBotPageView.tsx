@@ -100,12 +100,12 @@ function Source({ href }: { href: string }) {
   )
 }
 
-function Sources({ hrefs }: { hrefs: string[] }) {
+function Sources({ hrefs, dedupeByHost = true }: { hrefs: string[]; dedupeByHost?: boolean }) {
   // One link per host, so several docs on the same site do not repeat the same label.
   const seen = new Set<string>()
   const unique = hrefs.filter((h) => {
     const host = new URL(h).hostname
-    if (seen.has(host)) return false
+    if (dedupeByHost && seen.has(host)) return false
     seen.add(host)
     return true
   })
@@ -216,7 +216,7 @@ export function DiscordBotPageView({ page }: { page: PlatformPage }) {
             <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[8px] bg-[radial-gradient(120%_80%_at_100%_0%,rgba(15,92,99,0.08),transparent_60%)]" />
             <p className="relative text-[12px] uppercase tracking-[0.08em] text-[#16181D]/60 mb-2">Generator</p>
             <p className="relative text-[16px] leading-[1.5] mb-6">
-              PrivacyPage uses its <strong>general app policy</strong> for Discord bots. There is no separate Discord bot version, so describe your bot’s data, such as the scopes and intents it uses, when you answer the questions.
+              PrivacyPage uses its <strong>general app policy</strong> for Discord bots. There is no separate Discord bot version, and its questions offer fixed choices, so you can't enter Discord scopes or intents there. Use the examples on this page to add those details to your policy.
             </p>
             <Link href="/#generate" className="relative flex items-center justify-center h-12 rounded-[8px] bg-[#0F5C63] text-white text-[16px] font-medium hover:bg-[#0B4A50]">Preview your policy free</Link>
             <p className="relative mt-4 text-[12px] leading-[1.5] text-[#16181D]/60">Not legal advice. Discord’s rules change; check the linked sources before you publish.</p>
@@ -266,7 +266,7 @@ export function DiscordBotPageView({ page }: { page: PlatformPage }) {
             'Replies to your bot’s messages, when the reply uses Discord’s reply feature on a regular bot message and the user has “ping on reply” enabled. This does not apply to replies to slash command responses.',
           ]} />
           <p>Discord also points to slash commands, message components and modals as ways to collect input without the intent. If your bot only sees messages through these routes, describe that narrower access instead.</p>
-          <Sources hrefs={[SRC.gateway, SRC.message, SRC.alternatives]} />
+          <Sources hrefs={[SRC.gateway, SRC.alternatives]} dedupeByHost={false} />
 
           <H3>When Discord reviews privileged intents</H3>
           <p>Discord has three privileged intents: GUILD_PRESENCES, GUILD_MEMBERS and MESSAGE_CONTENT. You enable the ones your bot needs on the Bot page of your app in the Developer Portal, and <a href={SRC.alternatives} target="_blank" rel="noopener noreferrer" className={linkCls}>only if your use case requires them</a>.</p>
