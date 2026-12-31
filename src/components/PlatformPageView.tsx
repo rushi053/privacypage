@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { ClauseShell } from '@/components/ClauseShell'
 import type { PlatformPage } from '@/lib/platforms'
-import { DiscordBotPageView } from '@/components/DiscordBotPageView'
 
 
 // Palette (Clause): paper #F7F7F5, ink #16181D, seal teal #0F5C63. 8pt grid only.
@@ -35,8 +34,6 @@ function Clause({ n, title, children }: { n: string; title: string; children: Re
 }
 
 export function PlatformPageView({ page }: { page: PlatformPage }) {
-  // /for/discord-bot has its own long-form guide; every other platform page is unchanged.
-  if (page.slug === 'discord-bot') return <DiscordBotPageView page={page} />
   const general = page.templateAvailability === 'general'
   const faqSchema = {
     '@context': 'https://schema.org',

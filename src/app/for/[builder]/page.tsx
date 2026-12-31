@@ -22,9 +22,6 @@ export async function generateMetadata({ params }: { params: Promise<{ builder: 
       description: platform.metaDescription,
       alternates: { canonical: url },
       openGraph: { title: platform.metaTitle, description: platform.metaDescription, url, siteName: 'PrivacyPage', type: 'article', images: rootOgImages },
-      ...(platform.slug === 'discord-bot'
-        ? { twitter: { card: 'summary_large_image' as const, title: platform.metaTitle, description: platform.metaDescription, images: rootOgImages } }
-        : {}),
     }
   }
   const page = getBuilderPage(builder)
