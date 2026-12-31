@@ -206,7 +206,10 @@ export async function generateDocumentContent(
 ): Promise<string> {
   data = normalizeDocInputs(docType, data);
   const prompt = buildDocPrompt(docType, data);
-  const systemPrompt = SYSTEM_PROMPTS[docType] || SYSTEM_PROMPTS.privacy;
+  const systemPrompt = (
+    (SYSTEM_PROMPTS[docType] || SYSTEM_PROMPTS.privacy) +
+    "\nDo not state or imply that the document guarantees legal compliance or app store approval."
+  );
 
   const openrouterKey = process.env.OPENROUTER_API_KEY;
   const anthropicKey = process.env.ANTHROPIC_API_KEY;
