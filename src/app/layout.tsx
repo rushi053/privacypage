@@ -14,7 +14,7 @@ import { PRICING } from "@/lib/currency";
 export const metadata: Metadata = {
   title: "PrivacyPage — Privacy Policy Generator for Apps | Free, No Signup",
   description:
-    "Generate privacy policies, terms of service, and legal docs for your app in 60 seconds. Free preview, no signup. GDPR, CCPA & App Store compliant. One-time payment, not subscription.",
+    "Generate privacy policies, terms of service, and legal docs for your app in 60 seconds. Free preview, no signup. Helps you draft privacy policies for GDPR, CCPA and App Store requirements. One-time payment, not subscription.",
   keywords: [
     "privacy policy generator",
     "free privacy policy generator",
