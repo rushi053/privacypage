@@ -1,5 +1,8 @@
 import Link from 'next/link'
 import { ClauseShell } from '@/components/ClauseShell'
+import { Placeholders, FlatSidebarCard } from '@/components/GuideVisuals'
+import { GuideTableLabel, guideTable } from '@/components/GuideTable'
+import { cloneElement, isValidElement, type ReactNode } from 'react'
 import type { PlatformPage } from '@/lib/platforms'
 
 // Discord bot guide (/for/discord-bot). Page-specific layout that reuses the
@@ -81,18 +84,27 @@ const DATA_ROWS: Row[] = [
   },
 ]
 
+const DATA_COLUMNS = ['Access type', 'Data available', 'What to write in your policy', 'Source'] as const
+
 const linkCls = 'text-[#0F5C63] underline underline-offset-4 decoration-[#0F5C63]/40 hover:decoration-[#0F5C63]'
 
-function ExternalIcon() {
+function ExternalIcon({ inline = false }: { inline?: boolean }) {
   return (
-    <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden width="16" height="16" className={inline ? 'inline-block align-baseline ml-2' : undefined} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
       <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
     </svg>
   )
 }
 
-function Source({ href }: { href: string }) {
+function Source({ href, inline = false }: { href: string; inline?: boolean }) {
   const host = new URL(href).hostname.replace(/^www\./, '')
+  if (inline) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={'inline whitespace-nowrap font-[family-name:var(--f-ui)] text-[14px] ' + linkCls}>
+         Source: {host}<ExternalIcon inline />
+      </a>
+    )
+  }
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={'inline-flex items-center gap-2 font-[family-name:var(--f-ui)] text-[14px] ' + linkCls}>
       Source: {host} <ExternalIcon />
@@ -140,11 +152,26 @@ function Bullets({ items }: { items: React.ReactNode[] }) {
   )
 }
 
+function highlightPlaceholders(node: ReactNode): ReactNode {
+  if (isValidElement<{ items: ReactNode[] }>(node) && node.type === Bullets) {
+    return cloneElement(node, { items: node.props.items.map(highlightPlaceholders) })
+  }
+  if (typeof node === 'string') return node.includes('[') ? <Placeholders text={node} /> : node
+  if (Array.isArray(node)) return node.map((n) => highlightPlaceholders(n))
+  if (isValidElement<{ children?: ReactNode }>(node)) {
+    const children = node.props.children
+    if (children === undefined) return node
+    const next = Array.isArray(children) ? children.map(highlightPlaceholders) : highlightPlaceholders(children)
+    return cloneElement(node, undefined, next as ReactNode)
+  }
+  return node
+}
+
 function Example({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <figure className="relative rounded-[8px] border border-[#16181D]/10 bg-white p-6 md:p-8">
       <figcaption className="font-[family-name:var(--f-mono)] text-[12px] text-[#0F5C63] mb-4">{label}</figcaption>
-      <div className="space-y-4 text-[16px] md:text-[18px]">{children}</div>
+      <div className="space-y-4 text-[16px] md:text-[18px]">{highlightPlaceholders(children)}</div>
       <p className="mt-6 font-[family-name:var(--f-ui)] text-[12px] text-[#16181D]/60">Illustrative wording with placeholders. Replace every [PLACEHOLDER] and delete anything that does not apply to your bot. Your generated policy is written from your own answers.</p>
     </figure>
   )
@@ -212,15 +239,14 @@ export function DiscordBotPageView({ page }: { page: PlatformPage }) {
               <a href="#developer-portal" className={linkCls}>Developer Portal steps</a>
             </nav>
           </div>
-          <aside className="relative rounded-[8px] border border-[#16181D]/10 bg-white p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6)]">
-            <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[8px] bg-[radial-gradient(120%_80%_at_100%_0%,rgba(15,92,99,0.08),transparent_60%)]" />
+          <FlatSidebarCard>
             <p className="relative text-[12px] uppercase tracking-[0.08em] text-[#16181D]/60 mb-2">Generator</p>
             <p className="relative text-[16px] leading-[1.5] mb-6">
               PrivacyPage uses its <strong>general app policy</strong> for Discord bots. There is no separate Discord bot version, and its questions offer fixed choices, so you can't enter Discord scopes or intents there. Use the examples on this page to add those details to your policy.
             </p>
             <Link href="/#generate" className="relative flex items-center justify-center h-12 rounded-[8px] bg-[#0F5C63] text-white text-[16px] font-medium hover:bg-[#0B4A50]">Preview your policy free</Link>
             <p className="relative mt-4 text-[12px] leading-[1.5] text-[#16181D]/60">Not legal advice. Discord’s rules change; check the linked sources before you publish.</p>
-          </aside>
+          </FlatSidebarCard>
         </div>
 
         <Clause n="1" id="requirements" title="Does Discord require a privacy policy for bots?">
@@ -234,16 +260,18 @@ export function DiscordBotPageView({ page }: { page: PlatformPage }) {
 
         <Clause n="2" id="data" title="What data should a Discord bot privacy policy disclose?">
           <p>List the data your bot actually accesses, stores and shares, and why. A bot can receive data through the OAuth2 scopes it requests and the Gateway intents it enables, but receiving data is not the same as storing it, so describe what your bot really does with each kind.</p>
-          <div className="overflow-x-auto rounded-[8px] border border-[#16181D]/10 bg-white">
-            <table className="w-full min-w-[720px] text-left font-[family-name:var(--f-ui)] text-[14px] leading-[1.5]">
-              <thead className="text-[#16181D]/60"><tr><th className="p-4 font-medium">Access type</th><th className="p-4 font-medium">Data available</th><th className="p-4 font-medium">What to write in your policy</th><th className="p-4 font-medium">Source</th></tr></thead>
-              <tbody>
+          <div className={guideTable.wrapper}>
+            <table role="table" className={guideTable.table + ' sm:min-w-[720px]'}>
+              <thead role="rowgroup" className={guideTable.head}>
+                <tr role="row">{DATA_COLUMNS.map((c, i) => <th role="columnheader" key={c} className={'p-4 font-medium' + (i === 3 ? ' whitespace-nowrap' : '') + (i === 1 ? ' [overflow-wrap:anywhere]' : '')}>{c}</th>)}</tr>
+              </thead>
+              <tbody role="rowgroup" className={guideTable.body}>
                 {DATA_ROWS.map((r) => (
-                  <tr key={r.access} className="border-t border-[#16181D]/10 align-top">
-                    <td className="p-4 font-medium">{r.access}</td>
-                    <td className="p-4">{r.data}</td>
-                    <td className="p-4">{r.write}</td>
-                    <td className="p-4"><Source href={r.href} /></td>
+                  <tr role="row" key={r.access} className={guideTable.row}>
+                    <td role="cell" className="block p-4 border-b border-[#16181D]/10 sm:border-b-0 sm:table-cell text-[16px] sm:text-[14px] font-medium">{r.access}</td>
+                    <td role="cell" className={guideTable.cell + ' sm:w-[20%] sm:[overflow-wrap:anywhere]'}><GuideTableLabel>{DATA_COLUMNS[1]}</GuideTableLabel>{r.data}</td>
+                    <td role="cell" className={guideTable.cell}><GuideTableLabel>{DATA_COLUMNS[2]}</GuideTableLabel>{r.write}</td>
+                    <td role="cell" className={guideTable.cell + ' sm:w-[1%] sm:whitespace-nowrap'}><GuideTableLabel>{DATA_COLUMNS[3]}</GuideTableLabel><Source href={r.href} inline /></td>
                   </tr>
                 ))}
               </tbody>
