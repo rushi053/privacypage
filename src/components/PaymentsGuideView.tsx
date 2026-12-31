@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ClauseShell } from '@/components/ClauseShell'
+import { Placeholders, FlatSidebarCard } from '@/components/GuideVisuals'
 import type { PlatformPage, GuideBlock, GuideLink } from '@/lib/platforms'
 
 // Long-form developer guide layout, used only by platform pages that define "guide".
@@ -58,7 +59,7 @@ function Bullets({ items }: { items: string[] }) {
 function Block({ block, n }: { block: GuideBlock; n: number }) {
   switch (block.type) {
     case 'p':
-      return <p><Inline text={block.text} /></p>
+      return <p>{n === 5 ? <Placeholders text={block.text} /> : <Inline text={block.text} />}</p>
     case 'h3':
       return <h3 className="font-[family-name:var(--f-display)] text-[22px] leading-[1.3] pt-2">{block.text}</h3>
     case 'ul':
@@ -86,9 +87,9 @@ function Block({ block, n }: { block: GuideBlock; n: number }) {
       return (
         <div className="space-y-8">
           {block.items.map((c, i) => (
-            <figure key={c.heading} className="relative rounded-[8px] border border-[#16181D]/10 bg-white p-6 md:p-8 bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_28px,rgba(22,24,29,0.04)_28px,rgba(22,24,29,0.04)_29px)]">
+            <figure key={c.heading} className="relative rounded-[8px] border border-[#16181D]/10 bg-white p-6 md:p-8">
               <p className="font-[family-name:var(--f-mono)] text-[12px] text-[#0F5C63] mb-4">§ {n}.{i + 1} · {c.heading}</p>
-              <p>{c.text}</p>
+              <p><Placeholders text={c.text} /></p>
               <figcaption className="mt-6 font-[family-name:var(--f-ui)] text-[12px] text-[#16181D]/60">Illustrative wording, not legal advice.</figcaption>
             </figure>
           ))}
@@ -97,20 +98,28 @@ function Block({ block, n }: { block: GuideBlock; n: number }) {
     case 'table':
       return (
         <div className="space-y-4">
-          <div className="overflow-x-auto rounded-[8px] border border-[#16181D]/10 bg-white" tabIndex={0} role="region" aria-label={block.caption}>
-            <table className="w-full min-w-[880px] text-left font-[family-name:var(--f-ui)] text-[14px] leading-[1.5]">
-              <caption className="caption-bottom px-4 py-4 text-left text-[12px] text-[#16181D]/60">{block.caption}</caption>
-              <thead className="text-[#16181D]/60">
-                <tr>{block.columns.map((c) => <th key={c} scope="col" className="p-4 font-medium align-bottom">{c}</th>)}</tr>
+          <div className="sm:overflow-x-auto sm:rounded-[8px] sm:border sm:border-[#16181D]/10 sm:bg-white" tabIndex={0} role="region" aria-label={block.caption}>
+            <table role="table" className="block w-full sm:table sm:min-w-[880px] text-left font-[family-name:var(--f-ui)] text-[14px] leading-[1.5]">
+              <caption className="max-sm:hidden caption-bottom px-4 py-4 text-left text-[12px] text-[#16181D]/60">{block.caption}</caption>
+              <thead role="rowgroup" className="hidden sm:table-header-group text-[#16181D]/60">
+                <tr role="row">{block.columns.map((c) => <th role="columnheader" key={c} scope="col" className="p-4 font-medium align-bottom">{c}</th>)}</tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup" className="block space-y-4 sm:table-row-group sm:space-y-0">
                 {block.rows.map((r) => (
-                  <tr key={r.provider} className="border-t border-[#16181D]/10 align-top">
-                    <th scope="row" className="p-4 font-medium text-left">{r.provider}</th>
-                    <td className="p-4"><ul className="space-y-2">{r.receives.map((d) => <li key={d}>{d}</li>)}</ul></td>
-                    <td className="p-4"><ul className="space-y-2">{r.app.map((d) => <li key={d}>{d}</li>)}</ul></td>
-                    <td className="p-4"><ul className="space-y-2">{r.purposes.map((d) => <li key={d}>{d}</li>)}</ul></td>
-                    <td className="p-4">
+                  <tr role="row" key={r.provider} className="block rounded-[8px] border border-[#16181D]/10 bg-white sm:table-row sm:rounded-none sm:border-0 sm:border-t align-top">
+                    <th role="rowheader" scope="row" className="block p-4 border-b border-[#16181D]/10 sm:border-b-0 sm:table-cell text-[16px] sm:text-[14px] font-medium text-left">{r.provider}</th>
+                    {[
+                      { label: block.columns[1], items: r.receives },
+                      { label: block.columns[2], items: r.app },
+                      { label: block.columns[3], items: r.purposes },
+                    ].map((cell) => (
+                      <td role="cell" key={cell.label} className="block p-4 sm:table-cell">
+                        <div className="mb-2 font-medium text-[#16181D]/60 sm:hidden">{cell.label}</div>
+                        <ul className="space-y-2">{cell.items.map((d) => <li key={d}>{d}</li>)}</ul>
+                      </td>
+                    ))}
+                    <td role="cell" className="block p-4 sm:table-cell">
+                      <div className="mb-2 font-medium text-[#16181D]/60 sm:hidden">{block.columns[4]}</div>
                       <ul className="space-y-2">
                         {r.sources.map((s) => (
                           <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer" className={linkClass}>{s.label}</a></li>
@@ -122,6 +131,7 @@ function Block({ block, n }: { block: GuideBlock; n: number }) {
               </tbody>
             </table>
           </div>
+          <p className="sm:hidden px-4 font-[family-name:var(--f-ui)] text-[12px] leading-[1.5] text-[#16181D]/60">{block.caption}</p>
           {block.note && <p className="font-[family-name:var(--f-ui)] text-[14px] leading-[1.5] text-[#16181D]/70">{block.note}</p>}
         </div>
       )
@@ -195,13 +205,12 @@ export function PaymentsGuideView({ page }: { page: PlatformPage }) {
               Last updated <time dateTime={guide.updatedOn}>{formatDate(guide.updatedOn)}</time> · Sources checked <time dateTime={guide.sourcesCheckedOn}>{formatDate(guide.sourcesCheckedOn)}</time>
             </p>
           </div>
-          <aside className="relative rounded-[8px] border border-[#16181D]/10 bg-white p-6 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6)]">
-            <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[8px] bg-[radial-gradient(120%_80%_at_100%_0%,rgba(15,92,99,0.08),transparent_60%)]" />
+          <FlatSidebarCard>
             <p className="relative text-[12px] uppercase tracking-[0.08em] text-[#16181D]/60 mb-2">Template</p>
             <p className="relative text-[16px] leading-[1.5] mb-6">{guide.sidebar}</p>
             <Link href="/#generate" className="relative flex items-center justify-center h-12 rounded-[8px] bg-[#0F5C63] text-white text-[16px] font-medium hover:bg-[#0B4A50]">Preview your policy free</Link>
             <p className="relative mt-4 text-[12px] leading-[1.5] text-[#16181D]/60">Not legal advice. Store rules change; check the linked sources before you submit.</p>
-          </aside>
+          </FlatSidebarCard>
         </div>
 
         {guide.sections.map((s, i) => {
@@ -237,8 +246,8 @@ export function PaymentsGuideView({ page }: { page: PlatformPage }) {
           <nav className="py-16 border-t border-[#16181D]/10" aria-label="Related">
             <p className="text-[12px] uppercase tracking-[0.08em] text-[#16181D]/60 mb-4">Related</p>
             <ul className="grid sm:grid-cols-2 gap-4">
-              {page.related.map((r) => (
-                <li key={r.href}><Link href={r.href} className="flex items-center min-h-12 px-4 rounded-[8px] border border-[#16181D]/10 bg-white hover:border-[#0F5C63]/40">{r.label}</Link></li>
+              {page.related.map((r, i) => (
+                <li key={r.href} className={page.related.length % 2 === 1 && i === page.related.length - 1 ? 'sm:col-span-2' : undefined}><Link href={r.href} className="flex items-center min-h-12 px-4 rounded-[8px] border border-[#16181D]/10 bg-white hover:border-[#0F5C63]/40">{r.label}</Link></li>
               ))}
             </ul>
           </nav>
