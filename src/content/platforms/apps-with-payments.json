@@ -96,7 +96,7 @@
     "updatedOn": "2026-12-31",
     "sourcesCheckedOn": "2026-12-31",
     "publishedOn": "2026-10-30",
-    "sidebar": "Starts from our general app policy. In the wizard, select “Payment Info” if your app collects payment details, and “Stripe / Payments” (also works for Razorpay) under third-party services. Then check that the generated policy names the provider you actually use, such as Stripe or Razorpay.",
+    "sidebar": "Starts from our general app policy. In the wizard, select “Payment Info” if your app collects payment details. If your app uses Stripe, select “Stripe / Payments” under third-party services. The wizard has no separate option for Razorpay or app store purchases. If you use another provider, add it yourself and check that your policy names the provider you actually use before you publish.",
     "officialLinks": {
       "before": "Looking for Stripe's or Razorpay's own policy? Read the ",
       "links": [
