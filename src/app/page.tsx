@@ -310,7 +310,7 @@ export default function Home() {
               Legal documents for your app, written from your answers.
             </h1>
             <p className="font-doc text-[20px] leading-[1.6] text-ink/80 max-w-[560px] mb-8">
-              Answer about ten plain questions about what your app collects. Read the draft free. Pay once only if you want to keep it.
+              Answer about ten plain questions about what your app collects. Read the opening sections free. Pay once only if you want the full document.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <a href="#generate" className="h-12 inline-flex items-center gap-2 px-6 bg-seal hover:bg-seal-dark text-white rounded-[8px] text-[16px] font-medium transition-colors">
