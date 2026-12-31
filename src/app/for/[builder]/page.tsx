@@ -12,7 +12,7 @@ export function generateStaticParams() {
   return [...builderPages, ...platformPages].map((p) => ({ builder: p.slug }))
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ builder: string }> }): Promise<Metadata> {
+async function generateBuilderMetadata({ params }: { params: Promise<{ builder: string }> }): Promise<Metadata> {
   const { builder } = await params
   const platform = getPlatformPage(builder)
   if (platform) {
@@ -158,4 +158,19 @@ export default async function BuilderLandingPage({ params }: { params: Promise<{
       </article>
     </SeoPageShell>
   )
+}
+
+export async function generateMetadata(args: { params: Promise<{ builder: string }> }): Promise<Metadata> {
+  const metadata = await generateBuilderMetadata(args)
+  const { builder } = await args.params
+  if (builder === 'discord-bot') {
+    const platform = getPlatformPage(builder)
+    if (platform) {
+      return {
+        ...metadata,
+        twitter: { card: 'summary_large_image', title: platform.metaTitle, description: platform.metaDescription, images: rootOgImages },
+      }
+    }
+  }
+  return metadata
 }

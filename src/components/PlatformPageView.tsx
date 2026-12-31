@@ -1,3 +1,4 @@
+import { DiscordBotPageView } from '@/components/DiscordBotPageView'
 import Link from 'next/link'
 import { ClauseShell } from '@/components/ClauseShell'
 import type { PlatformPage } from '@/lib/platforms'
@@ -40,6 +41,9 @@ export function PlatformPageView({ page }: { page: PlatformPage }) {
     '@type': 'FAQPage',
     mainEntity: page.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   }
+  // /for/discord-bot has its own long-form guide; every other platform page is unchanged.
+  if (page.slug === 'discord-bot') return <DiscordBotPageView page={page} />
+
   return (
     <ClauseShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
