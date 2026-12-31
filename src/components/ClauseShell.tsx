@@ -69,7 +69,7 @@ export function ClauseShell({ children }: { children: React.ReactNode }) {
           <nav className="flex items-center gap-6 text-[14px]">
             <Link href="/for" className="hidden sm:inline text-[#16181D]/70 hover:text-[#16181D]">Platforms</Link>
             <Link href="/pricing" className="hidden sm:inline text-[#16181D]/70 hover:text-[#16181D]">Pricing</Link>
-            <Link href="/#generate" className="inline-flex items-center h-10 px-4 rounded-[8px] bg-[#0F5C63] text-white font-medium hover:bg-[#0B4A50]">Generate free</Link>
+            <Link href="/#generate" className="inline-flex items-center h-10 px-4 rounded-[8px] bg-[#0F5C63] text-white font-medium hover:bg-[#0B4A50]">Preview free</Link>
           </nav>
         </div>
       </header>
