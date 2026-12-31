@@ -373,7 +373,7 @@ export function DiscordBotPageView({ page }: { page: PlatformPage }) {
         </Clause>
 
         <Clause n="8" id="terms-of-service" title="Discord bot privacy policy vs. terms of service">
-          <p>A privacy policy explains what data your bot collects and how you handle it. Terms of service set the rules for using your bot. They are separate documents. Discord’s Developer Terms require a privacy policy for every Application, while <a href={SRC.discovery} target="_blank" rel="noopener noreferrer" className={linkCls}>Discord’s App Discovery requirements</a> ask for both a publicly available privacy policy and terms of service if you want your app to be eligible for discovery. If you need terms, see the <Link href="/blog/free-terms-of-service-generator" className={linkCls}>free terms of service generator</Link>.</p>
+          <p>A privacy policy explains what data your bot collects and how you handle it. Terms of service set the rules for using your bot. They are separate documents. Discord’s Developer Terms require a privacy policy for every Application, while <a href={SRC.discovery} target="_blank" rel="noopener noreferrer" className={linkCls}>Discord’s App Discovery requirements</a> ask for both a publicly available privacy policy and terms of service if you want your app to be eligible for discovery. If you need terms, see the <Link href="/blog/free-terms-of-service-generator" className={linkCls}>terms of service generator</Link>.</p>
           <Sources hrefs={[SRC.terms, SRC.discovery]} />
         </Clause>
 

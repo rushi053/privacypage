@@ -12,13 +12,13 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     slug: 'free-privacy-policy-generator-ios-apps',
-    title: 'Free Privacy Policy Generator for iOS Apps (2026)',
-    description: 'Learn why every iOS app needs a privacy policy, what Apple requires, and how to generate one for free in under 60 seconds with PrivacyPage.',
+    title: 'Privacy Policy Generator for iOS Apps (Free Preview, 2026)',
+    description: 'Learn why every iOS app needs a privacy policy, what Apple requires, and how to generate one in under 60 seconds with PrivacyPage and preview it for free.',
     date: '2026-02-01',
     readTime: '6 min read',
     keywords: ['privacy policy generator', 'iOS app privacy policy', 'free privacy policy', 'Apple App Store privacy policy', 'iPhone app privacy policy'],
     content: `
-<p>If you're building an iOS app, a privacy policy isn't optional — it's a requirement. Whether your app collects user data or not, Apple mandates that every app listed on the App Store includes a privacy policy. In this guide, we'll explain exactly what you need and how to generate a professional privacy policy for free.</p>
+<p>If you're building an iOS app, a privacy policy isn't optional — it's a requirement. Whether your app collects user data or not, Apple mandates that every app listed on the App Store includes a privacy policy. In this guide, we'll explain exactly what you need and how to generate a professional privacy policy and preview it for free.</p>
 
 <h2>Why Does Your iOS App Need a Privacy Policy?</h2>
 
@@ -81,12 +81,12 @@ export const blogPosts: BlogPost[] = [
 <h3>9. Contact Information</h3>
 <p>Provide an email address or contact form where users can reach you with privacy-related questions.</p>
 
-<h2>How to Generate a Free Privacy Policy with PrivacyPage</h2>
+<h2>How to Generate a Privacy Policy with PrivacyPage</h2>
 
 <p>Writing a privacy policy from scratch is time-consuming and error-prone. That's where PrivacyPage comes in. Here's how to generate a privacy policy covering the key GDPR, CCPA and app-store disclosures in under 60 seconds:</p>
 
 <h3>Step 1: Visit PrivacyPage</h3>
-<p>Go to <a href="https://privacypage.io">privacypage.io</a> and click "Generate Your Docs — Free".</p>
+<p>Go to <a href="https://privacypage.io">privacypage.io</a> and click "Preview free".</p>
 
 <h3>Step 2: Select "Privacy Policy"</h3>
 <p>Choose the Privacy Policy document type from the available options.</p>
@@ -127,7 +127,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'gdpr-privacy-policy-template-2026',
-    title: 'GDPR Privacy Policy Template — Free Generator (2026)',
+    title: 'GDPR Privacy Policy Template — Generator with Free Preview (2026)',
     description: 'Everything you need to know about GDPR privacy policy requirements in 2026. Preview a privacy policy written for GDPR free, generated in seconds.',
     date: '2026-01-25',
     readTime: '7 min read',
@@ -385,15 +385,15 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'free-privacy-policy-generator',
-    title: 'Free Privacy Policy Generator: Create Your Policy in Minutes (2026 Guide)',
-    description: 'Need a free privacy policy generator? Learn what your privacy policy must include for GDPR & CCPA compliance, and create one in minutes — no signup needed.',
+    title: 'Privacy Policy Generator with Free Preview (2026 Guide)',
+    description: 'Need a privacy policy generator? Learn what your privacy policy must include for GDPR & CCPA compliance, and preview one free in minutes — no signup needed.',
     date: '2026-02-13',
     readTime: '8 min read',
     keywords: ['free privacy policy generator', 'privacy policy generator for apps', 'privacy policy template', 'GDPR privacy policy generator', 'free privacy policy for website'],
     content: `
 <p>If you've ever launched a website or app, you've hit this moment: you need a privacy policy, you don't have a lawyer, and you definitely don't want to pay thousands for one.</p>
 
-<p>Good news — a <strong>free privacy policy generator</strong> can get you a solid starting document in minutes. But not all generators are equal, and copy-pasting a random privacy policy template off the internet can actually get you in trouble.</p>
+<p>Good news — a <strong>privacy policy generator</strong> can get you a solid starting document in minutes. But not all generators are equal, and copy-pasting a random privacy policy template off the internet can actually get you in trouble.</p>
 
 <p>This guide covers everything you need to know: why privacy policies matter, what yours must include, how generators work, and how to pick one that won't leave you exposed.</p>
 
@@ -452,7 +452,7 @@ export const blogPosts: BlogPost[] = [
 
 <h2>GDPR and CCPA: What Your Generator Must Cover</h2>
 
-<p>Not every free privacy policy generator handles compliance well. Here's what to look for:</p>
+<p>Not every privacy policy generator handles compliance well. Here's what to look for:</p>
 
 <h3>For GDPR Compliance</h3>
 <ul>
@@ -505,7 +505,7 @@ export const blogPosts: BlogPost[] = [
 
 <p>A generator that asks about <em>your</em> setup will always produce a better result than a static template.</p>
 
-<h2>What Makes a Good Free Privacy Policy Generator</h2>
+<h2>What Makes a Good Privacy Policy Generator</h2>
 
 <p>Here's what to evaluate:</p>
 
@@ -521,9 +521,9 @@ export const blogPosts: BlogPost[] = [
 
 <p><a href="https://privacypage.io">PrivacyPage</a> checks these boxes. It generates privacy policies, terms of service, EULAs, cookie policies, and disclaimers — you can preview the opening sections free before deciding to pay. No account required.</p>
 
-<h2>Free Privacy Policy for Website vs. Apps: Key Differences</h2>
+<h2>Privacy Policy for Website vs. Apps: Key Differences</h2>
 
-<p>If you're looking for a free privacy policy for website use, the standard sections above will cover you. But a privacy policy generator for apps needs to address additional concerns:</p>
+<p>If you're looking for a privacy policy for website use, the standard sections above will cover you. But a privacy policy generator for apps needs to address additional concerns:</p>
 
 <h3>App-Specific Requirements</h3>
 <ul>
@@ -555,7 +555,7 @@ export const blogPosts: BlogPost[] = [
 
 <h2>FAQ</h2>
 
-<h3>Is a free privacy policy generator legally valid?</h3>
+<h3>Is a generated privacy policy legally valid?</h3>
 <p>Yes, as long as the generated policy accurately reflects your data practices. The generator is a tool — the accuracy depends on the information you provide. For high-risk businesses (healthcare, finance), consider having a lawyer review the output.</p>
 
 <h3>Do I need a privacy policy if I don't collect data?</h3>
@@ -575,24 +575,24 @@ export const blogPosts: BlogPost[] = [
 
 <h2>Wrapping Up</h2>
 
-<p>A privacy policy isn't just a legal checkbox — it's a trust signal to your users and a shield against regulatory action. Using a free privacy policy generator gets you 90% of the way there in minutes instead of weeks.</p>
+<p>A privacy policy isn't just a legal checkbox — it's a trust signal to your users and a shield against regulatory action. Using a privacy policy generator gets you 90% of the way there in minutes instead of weeks.</p>
 
 <p>The key is choosing a generator that asks the right questions, covers the regulations that apply to you, and produces a document that actually matches your data practices.</p>
 
-<p><a href="https://privacypage.io/#generate">Generate your free privacy policy now →</a></p>
+<p><a href="https://privacypage.io/#generate">Preview your privacy policy free →</a></p>
 `
   },
   {
     slug: 'free-terms-of-service-generator',
-    title: 'Free Terms of Service Generator: Protect Your App or Website (2026)',
-    description: 'Create professional terms of service for your app or website in minutes. Learn what to include, common mistakes, and how to generate ToS for free.',
+    title: 'Terms of Service Generator with Free Preview (2026)',
+    description: 'Create professional terms of service for your app or website in minutes. Learn what to include, common mistakes, and how to preview your ToS for free.',
     date: '2026-02-12',
     readTime: '7 min read',
     keywords: ['free terms of service generator', 'terms of service template', 'terms and conditions generator', 'ToS generator', 'terms of service for apps'],
     content: `
 <p>Every website and app needs <strong>terms of service</strong> (ToS) — the legal agreement that defines the rules for using your product. Without one, you're exposed to liability, disputes, and abuse with no legal framework to fall back on.</p>
 
-<p>The good news? You don't need a lawyer to create solid terms of service. A <strong>free terms of service generator</strong> can produce a professional, comprehensive document tailored to your business in minutes. Here's everything you need to know.</p>
+<p>The good news? You don't need a lawyer to create solid terms of service. A <strong>terms of service generator</strong> can produce a professional, comprehensive document tailored to your business in minutes. Here's everything you need to know.</p>
 
 <h2>Why You Need Terms of Service</h2>
 
@@ -752,20 +752,20 @@ export const blogPosts: BlogPost[] = [
 
 <p>Don't leave your business unprotected. Professional terms of service establish the legal framework your app or website needs — and with <a href="https://privacypage.io/#generate">PrivacyPage</a>, you can generate them in minutes.</p>
 
-<p><a href="https://privacypage.io/#generate">Create your free terms of service →</a></p>
+<p><a href="https://privacypage.io/#generate">Preview your terms of service free →</a></p>
 `
   },
   {
     slug: 'cookie-policy-guide',
-    title: 'Cookie Policy Guide: Do You Need One? (+ Free Generator)',
-    description: 'Learn what a cookie policy is, when you need one, what to include, and how to generate a free cookie policy for your website in minutes.',
+    title: 'Cookie Policy Guide: Do You Need One? (2026)',
+    description: 'Learn what a cookie policy is, when you need one, what to include, and how to generate a cookie policy for your website in minutes, with a free preview.',
     date: '2026-02-10',
     readTime: '6 min read',
     keywords: ['cookie policy generator', 'do I need a cookie policy', 'cookie policy template', 'GDPR cookie policy', 'cookie consent'],
     content: `
 <p>If your website uses cookies — and it almost certainly does — you may need a <strong>cookie policy</strong>. Under GDPR and ePrivacy regulations, websites must inform users about cookies and obtain consent before setting non-essential ones.</p>
 
-<p>This guide explains what cookies are, when you need a cookie policy, what it must include, and how to create one for free using a <strong>cookie policy generator</strong>.</p>
+<p>This guide explains what cookies are, when you need a cookie policy, what it must include, and how to create one and preview it for free using a <strong>cookie policy generator</strong>.</p>
 
 <h2>What Are Cookies?</h2>
 
@@ -868,7 +868,7 @@ export const blogPosts: BlogPost[] = [
 <p>You can include cookie information within your privacy policy, but many businesses maintain a separate cookie policy for clarity. The EU's ePrivacy Directive specifically calls for cookie-related transparency, so a dedicated document is recommended.</p>
 
 
-<h2>How to Generate a Free Cookie Policy</h2>
+<h2>How to Generate a Cookie Policy</h2>
 
 <p>Creating a cookie policy from scratch means auditing every cookie on your site and writing legally accurate descriptions. A cookie policy generator simplifies this:</p>
 
@@ -910,7 +910,7 @@ export const blogPosts: BlogPost[] = [
 
 <p>Cookie compliance doesn't have to be complicated. <a href="https://privacypage.io/#generate">PrivacyPage</a> generates a professional cookie policy that covers GDPR requirements, third-party disclosures, and user consent — all in minutes.</p>
 
-<p><a href="https://privacypage.io/#generate">Generate your free cookie policy →</a></p>
+<p><a href="https://privacypage.io/#generate">Preview your cookie policy free →</a></p>
 `
   },
   {
@@ -921,7 +921,7 @@ export const blogPosts: BlogPost[] = [
     readTime: '8 min read',
     keywords: ['privacy policy generator for shopify', 'shopify privacy policy', 'shopify privacy policy generator', 'ecommerce privacy policy', 'shopify GDPR', 'shopify store privacy policy'],
     content: `
-<p>Running a Shopify store? You need a privacy policy. It's not optional — it's a legal requirement in most jurisdictions, and Shopify itself requires one for all stores. In this guide, we'll explain exactly what you need in your Shopify privacy policy and how to generate one for free in under 60 seconds.</p>
+<p>Running a Shopify store? You need a privacy policy. It's not optional — it's a legal requirement in most jurisdictions, and Shopify itself requires one for all stores. In this guide, we'll explain exactly what you need in your Shopify privacy policy and how to generate one in under 60 seconds and preview it for free.</p>
 
 <h2>Why Your Shopify Store Needs a Privacy Policy</h2>
 
@@ -1031,12 +1031,12 @@ export const blogPosts: BlogPost[] = [
 <li>Data breach notification procedures</li>
 </ul>
 
-<h2>How to Generate a Shopify Privacy Policy for Free</h2>
+<h2>How to Generate a Shopify Privacy Policy</h2>
 
 <p>Writing a privacy policy from scratch is tedious and error-prone. Here's how to generate one in 60 seconds with PrivacyPage:</p>
 
 <h3>Step 1: Go to PrivacyPage</h3>
-<p>Visit <a href="https://privacypage.io">privacypage.io</a> and click "Generate Your Docs — Free". No signup required.</p>
+<p>Visit <a href="https://privacypage.io">privacypage.io</a> and click "Preview free". No signup required.</p>
 
 <h3>Step 2: Select Privacy Policy</h3>
 <p>Choose "Privacy Policy" from the document types.</p>
@@ -1122,7 +1122,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'termly-alternative-free',
-    title: 'Termly Alternative — Free Privacy Policy Generator (No Subscription)',
+    title: 'Termly Alternative — Privacy Policy Generator (Free Preview, No Subscription)',
     description: 'Looking for a Termly alternative? Preview privacy policies free with PrivacyPage. One-time payment, no subscription. Covers GDPR & CCPA disclosures.',
     date: '2026-02-22',
     readTime: '7 min read',
@@ -1161,7 +1161,7 @@ export const blogPosts: BlogPost[] = [
     <tr>
       <td style="padding: 8px; border: 1px solid #e5e7eb; overflow-wrap: break-word; word-break: normal;"><strong>Free option</strong></td>
       <td style="padding: 8px; border: 1px solid #e5e7eb; overflow-wrap: break-word; word-break: normal;">Free plan (1 basic policy), account required</td>
-      <td style="padding: 8px; border: 1px solid #e5e7eb; overflow-wrap: break-word; word-break: normal;"><strong>Yes</strong></td>
+      <td style="padding: 8px; border: 1px solid #e5e7eb; overflow-wrap: break-word; word-break: normal;"><strong>Free preview</strong></td>
     </tr>
     <tr style="background: #f9fafb;">
       <td style="padding: 8px; border: 1px solid #e5e7eb; overflow-wrap: break-word; word-break: normal;"><strong>Lifetime Updates</strong></td>
@@ -1320,7 +1320,7 @@ export const blogPosts: BlogPost[] = [
 <h3>How do updates work?</h3>
 <p>Save your license key. When you need an updated policy (new features, new data collection, law changes), visit PrivacyPage, enter your license key, and regenerate for free.</p>
 
-<h2>Try PrivacyPage for Free</h2>
+<h2>Try PrivacyPage with a Free Preview</h2>
 
 <p>No signup, no credit card, no commitment. Preview the opening sections of your privacy policy in 60 seconds and see if it works for you.</p>
 
@@ -1332,7 +1332,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'privacy-policy-app-india',
     title: 'Do I Need a Privacy Policy for My App in India? (Complete Guide 2026)',
-    description: 'Essential guide for Indian app developers: Privacy policy requirements, DPDP Act compliance, legal obligations, and how to generate one for free.',
+    description: 'Essential guide for Indian app developers: Privacy policy requirements, DPDP Act compliance, legal obligations, and how to generate one and preview it for free.',
     date: '2026-03-01',
     readTime: '9 min read',
     keywords: ['privacy policy for app india', 'india app privacy policy', 'DPDP act compliance', 'indian data protection law', 'do i need privacy policy india', 'privacy policy requirement india'],
@@ -1487,7 +1487,7 @@ export const blogPosts: BlogPost[] = [
 <li>Link to the updated policy</li>
 </ul>
 
-<h2>How to Generate a Privacy Policy for Your Indian App (Free)</h2>
+<h2>How to Generate a Privacy Policy for Your Indian App (Free Preview)</h2>
 
 <p>Writing a privacy policy from scratch is time-consuming. Here's how to generate one in 60 seconds:</p>
 

@@ -123,7 +123,7 @@ export default async function BuilderLandingPage({ params }: { params: Promise<{
             {[
               'Pick a document type — privacy policy, terms of service, EULA, cookie policy, or disclaimer.',
               `Answer about ten plain-English questions: your app's name, what data it collects, and which third-party services it uses.`,
-              'Preview the complete generated document — free, no account, nothing blurred that matters for judging it.',
+              'Preview the opening sections of the generated document — free, no account, nothing blurred that matters for judging it.',
               `Pay ${PRICE.single} once to unlock and export as HTML, Markdown, or plain text. Regenerate free, forever, when your app changes.`,
             ].map((step, i) => (
               <li key={i} className="flex items-start gap-4 font-doc text-[18px] leading-[1.6] text-ink/90">

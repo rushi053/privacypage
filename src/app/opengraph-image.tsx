@@ -81,7 +81,7 @@ export default async function Image() {
             textAlign: 'center',
           }}
         >
-          Free draft • No signup • GDPR &amp; CCPA templates
+          Free preview • No signup • GDPR &amp; CCPA templates
         </div>
 
       </div>
