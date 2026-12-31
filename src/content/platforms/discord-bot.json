@@ -1,17 +1,17 @@
 {
   "slug": "discord-bot",
   "name": "Discord bot",
-  "h1": "Privacy policy for Discord bots",
-  "metaTitle": "Discord Bot Privacy Policy — Developer Terms Requirements | PrivacyPage",
-  "metaDescription": "Discord’s Developer Terms require a privacy policy for your bot, linked in the Developer Portal, that explains what data you collect and how users request deletion. Sources cited.",
-  "answer": "Discord’s Developer Terms require every application, including bots, to provide a privacy policy that accurately describes what data it collects, how it is used and shared, and how users can request deletion. You must keep a public, up-to-date link to it in the Developer Portal and make it easy to reach from the bot.",
+  "h1": "Discord bot privacy policy generator and examples",
+  "metaTitle": "Discord Bot Privacy Policy Generator and Examples",
+  "metaDescription": "Preview a Discord bot privacy policy and see what to disclose about messages, OAuth2 data, AI tools and deletion, with examples and Discord sources.",
+  "answer": "A Discord bot privacy policy describes what data your bot collects, how it is used and shared, and how users can request deletion. Discord’s Developer Terms require one for every application, including bots, with a public link in the Developer Portal that is easy to reach from the bot.",
   "templateAvailability": "general",
   "storeRule": {
     "store": "Discord Developer Platform",
-    "title": "Developer Terms of Service — Implement Good Privacy Practices",
+    "title": "Developer Terms of Service, Section 5(a): Implement Good Privacy Practices",
     "quote": "You will provide and adhere to a privacy policy for your Application that is compliant with applicable privacy laws and clearly, accurately, and fully describes to users of your Application what data you collect, how you use and share such data with us and third parties, and how users can request deletion of such data.",
     "sourceUrl": "https://support-dev.discord.com/hc/en-us/articles/8562894815383-Discord-Developer-Terms-of-Service",
-    "verifiedOn": "2026-10-29"
+    "verifiedOn": "2026-12-31"
   },
   "additionalRules": [
     {
@@ -26,36 +26,86 @@
     },
     {
       "title": "Message Content is a privileged intent",
-      "text": "Privileged intents must be enabled in the Developer Portal, and for verified apps (required at 100+ servers) approved after verification. If your bot reads message content, say so in the policy.",
-      "sourceUrl": "https://discord.com/developers/docs/events/gateway"
+      "text": "Apps with fewer than 10,000 users can enable privileged intents in the Developer Portal. Once an app reaches 10,000 users, it needs review for continued access and must reapply every year.",
+      "sourceUrl": "https://docs.discord.com/developers/events/gateway"
     }
   ],
   "sdks": [
     {
       "name": "Discord OAuth2 scopes",
-      "dataCollected": ["identify: the user object from /users/@me, without email", "email: adds the user’s email address", "guilds: the servers the user is in"],
-      "sourceUrl": "https://discord.com/developers/docs/topics/oauth2"
+      "dataCollected": [
+        "identify: the user object from /users/@me, without email",
+        "email: adds the user’s email address",
+        "guilds: the servers the user is in"
+      ],
+      "sourceUrl": "https://docs.discord.com/developers/topics/oauth2"
     },
     {
       "name": "Gateway intents",
-      "dataCollected": ["MESSAGE_CONTENT (privileged): message text, embeds, attachments and components in events", "GUILD_MEMBERS (privileged): server member events"],
-      "sourceUrl": "https://discord.com/developers/docs/events/gateway"
+      "dataCollected": [
+        "MESSAGE_CONTENT (privileged): message text, embeds, attachments and components in events",
+        "GUILD_MEMBERS (privileged): server member events",
+        "GUILD_PRESENCES (privileged): presence updates"
+      ],
+      "sourceUrl": "https://docs.discord.com/developers/events/gateway"
     }
   ],
   "whereToPaste": [
-    "Discord Developer Portal → your application → the privacy policy URL field.",
-    "Add the link to your bot’s help command or profile so users can find it."
+    "Publish your privacy policy at a public URL that anyone can open without logging in.",
+    "Add that URL to your application in the Discord Developer Portal. Discord requires a publicly available, up-to-date link there.",
+    "Make the policy easy to reach from your bot, for example from its help command or its profile."
   ],
+  "whereToPasteSource": "https://support-dev.discord.com/hc/en-us/articles/8562894815383-Discord-Developer-Terms-of-Service",
   "sampleClause": {
     "heading": "Messages",
-    "text": "The bot reads message content only in channels where it is used, to respond to commands. We store the server ID, channel ID and your user ID for settings. We do not store message text after responding, do not share Discord data with advertisers, and do not use it to train AI models. Run /delete-my-data to erase your records."
+    "text": "[BOT NAME] reads message content in [WHICH CHANNELS OR MESSAGES] to [PURPOSE]. We store [DATA, FOR EXAMPLE SERVER AND USER IDS] for [PURPOSE] and keep it for [RETENTION PERIOD OR RULE]. We do not sell Discord data or share it with data brokers or advertising networks. To ask for your data to be deleted, [HOW TO ASK] or contact [CONTACT EMAIL]."
   },
   "faqs": [
-    { "q": "Does a Discord bot need a privacy policy?", "a": "Yes. Discord’s Developer Terms require every Application — bots included — to provide and follow a privacy policy and link it in the Developer Portal." },
-    { "q": "Is there a Discord-specific template?", "a": "No. PrivacyPage generates a general app policy; describe your bot’s intents, scopes and storage in the wizard." }
+    {
+      "q": "Where do I put my Discord bot’s privacy policy link?",
+      "a": "Add it to your application in the Discord Developer Portal, where Discord’s Developer Terms require a publicly available, up-to-date link, and make it easy to reach from your bot, for example from its help command or profile."
+    },
+    {
+      "q": "Which Discord privileged intents should a bot privacy policy mention?",
+      "a": "Discord has three privileged intents: GUILD_PRESENCES, GUILD_MEMBERS and MESSAGE_CONTENT. Describe only the ones your bot uses, and say what data each one gives your bot and what the bot does with it."
+    },
+    {
+      "q": "Do Discord bots need terms of service as well as a privacy policy?",
+      "a": "Discord’s Developer Terms require a privacy policy for every Application. Terms of service are a separate document. Discord’s App Discovery requirements ask for both a publicly available privacy policy and terms of service for an app to be eligible for discovery."
+    },
+    {
+      "q": "Can a Discord bot sell user data?",
+      "a": "No. Discord’s Developer Policy says developers must not sell, license or otherwise commercialize API Data, and must not disclose API Data to data brokers, advertising networks or other monetization-related services."
+    },
+    {
+      "q": "Can a Discord bot send messages to AI?",
+      "a": "If your bot sends messages to an AI provider, name that provider in your policy and say what is sent and why. Separately, Discord’s Developer Policy says message content obtained through the APIs must not be used to train machine learning or AI models unless Discord gives express permission."
+    },
+    {
+      "q": "Is there a Discord-specific template?",
+      "a": "No. PrivacyPage generates a general app policy. Describe your bot’s scopes, intents, storage and third-party services when you answer the questions, and use the examples on this page to check what to include."
+    }
   ],
   "related": [
-    { "href": "/for/chrome-extension", "label": "Privacy policy for Chrome extensions" },
-    { "href": "/compliance/gdpr", "label": "GDPR privacy policy" }
+    {
+      "href": "/for/slack-app",
+      "label": "Privacy policy for Slack apps"
+    },
+    {
+      "href": "/compliance/gdpr",
+      "label": "GDPR privacy policy"
+    },
+    {
+      "href": "/blog/free-terms-of-service-generator",
+      "label": "Free terms of service generator"
+    },
+    {
+      "href": "/for/kids-apps-coppa",
+      "label": "Privacy policy for kids apps (COPPA)"
+    },
+    {
+      "href": "/for",
+      "label": "Privacy policies for every platform"
+    }
   ]
 }
