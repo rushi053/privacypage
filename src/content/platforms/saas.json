@@ -44,7 +44,8 @@
       "dataCollected": [
         "Payment and transaction data Stripe receives as a processor for your business (Stripe calls your customers End Customers)"
       ],
-      "sourceUrl": "https://stripe.com/privacy"
+      "sourceUrl": "https://stripe.com/privacy",
+      "note": "If your SaaS charges customers, see our [privacy policy for apps with payments](/for/apps-with-payments)."
     }
   ],
   "whereToPaste": [

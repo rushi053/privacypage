@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ClauseShell } from '@/components/ClauseShell'
 import type { PlatformPage } from '@/lib/platforms'
+import { PaymentsGuideView } from '@/components/PaymentsGuideView'
 
 
 // Palette (Clause): paper #F7F7F5, ink #16181D, seal teal #0F5C63. 8pt grid only.
@@ -21,6 +22,22 @@ function Source({ href }: { href: string }) {
   )
 }
 
+// Renders a plain string, turning [label](href) into links. Strings without links render unchanged.
+function NoteText({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g).filter(Boolean)
+  return (
+    <>
+      {parts.map((p, i) => {
+        const m = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+        if (!m) return <span key={i}>{p}</span>
+        return m[2].startsWith('/')
+          ? <Link key={i} href={m[2]} className="text-[#0F5C63] underline underline-offset-4 decoration-[#0F5C63]/40">{m[1]}</Link>
+          : <a key={i} href={m[2]} target="_blank" rel="noopener noreferrer" className="text-[#0F5C63] underline underline-offset-4 decoration-[#0F5C63]/40">{m[1]}</a>
+      })}
+    </>
+  )
+}
+
 function Clause({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
   return (
     <section className="grid md:grid-cols-[72px_1fr] gap-x-8 gap-y-2 md:gap-y-8 py-16 border-t border-[#16181D]/10" aria-labelledby={`c-${n}`}>
@@ -34,6 +51,7 @@ function Clause({ n, title, children }: { n: string; title: string; children: Re
 }
 
 export function PlatformPageView({ page }: { page: PlatformPage }) {
+  if (page.guide) return <PaymentsGuideView page={page} />
   const general = page.templateAvailability === 'general'
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -85,7 +103,7 @@ export function PlatformPageView({ page }: { page: PlatformPage }) {
                 {page.sdks.map((s) => (
                   <tr key={s.name} className="border-t border-[#16181D]/10 align-top">
                     <td className="p-4 font-medium">{s.name}</td>
-                    <td className="p-4"><ul className="space-y-2">{s.dataCollected.map((d) => <li key={d}>{d}</li>)}</ul>{s.note && <p className="mt-2 text-[#16181D]/60">{s.note}</p>}</td>
+                    <td className="p-4"><ul className="space-y-2">{s.dataCollected.map((d) => <li key={d}>{d}</li>)}</ul>{s.note && <p className="mt-2 text-[#16181D]/60"><NoteText text={s.note} /></p>}</td>
                     <td className="p-4"><Source href={s.sourceUrl} /></td>
                   </tr>
                 ))}
@@ -123,6 +141,7 @@ export function PlatformPageView({ page }: { page: PlatformPage }) {
         {page.related.length > 0 && (
           <nav className="py-16 border-t border-[#16181D]/10" aria-label="Related">
             <p className="text-[12px] uppercase tracking-[0.08em] text-[#16181D]/60 mb-4">Related</p>
+            {page.relatedNote && <p className="mb-4 font-[family-name:var(--f-doc)] text-[18px] leading-[1.6] text-[#16181D]/90"><NoteText text={page.relatedNote} /></p>}
             <ul className="grid sm:grid-cols-2 gap-4">
               {page.related.map((r) => (
                 <li key={r.href}><Link href={r.href} className="flex items-center min-h-12 px-4 rounded-[8px] border border-[#16181D]/10 bg-white hover:border-[#0F5C63]/40">{r.label}</Link></li>

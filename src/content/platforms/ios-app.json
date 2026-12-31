@@ -90,6 +90,10 @@
   ],
   "related": [
     {
+      "href": "/for/apps-with-payments",
+      "label": "Privacy policy for apps that take payments"
+    },
+    {
       "href": "/for/android-app",
       "label": "Privacy policy for Android / Google Play"
     },
@@ -102,5 +106,6 @@
       "label": "Fix a privacy policy rejection"
     }
   ],
-  "whereToPasteSource": "https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy"
+  "whereToPasteSource": "https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy",
+  "relatedNote": "If your app accepts payments, see [privacy disclosures for apps with payments](/for/apps-with-payments)."
 }

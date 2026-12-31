@@ -7,6 +7,32 @@ import path from 'node:path'
 
 export interface SourcedRule { title: string; text: string; sourceUrl: string }
 export interface PlatformSdk { name: string; dataCollected: string[]; sourceUrl: string; note?: string }
+export interface GuideLink { href: string; label: string }
+export interface GuideTableRow {
+  provider: string
+  receives: string[]
+  app: string[]
+  purposes: string[]
+  sources: GuideLink[]
+}
+export type GuideBlock =
+  | { type: 'p'; text: string }
+  | { type: 'h3'; text: string }
+  | { type: 'ul'; items: string[] }
+  | { type: 'ol'; items: string[] }
+  | { type: 'sources'; links: GuideLink[] }
+  | { type: 'cta'; href: string; label: string }
+  | { type: 'clauses'; items: { heading: string; text: string }[] }
+  | { type: 'table'; caption: string; columns: string[]; rows: GuideTableRow[]; note?: string }
+export interface PlatformGuide {
+  eyebrow: string
+  updatedOn: string
+  sourcesCheckedOn: string
+  publishedOn: string
+  sidebar: string
+  officialLinks: { before: string; links: GuideLink[]; between: string; after: string }
+  sections: { title: string; blocks: GuideBlock[]; sources?: string[] }[]
+}
 export interface PlatformPage {
   slug: string
   name: string
@@ -24,6 +50,10 @@ export interface PlatformPage {
   sampleClause: { heading: string; text: string }
   faqs: { q: string; a: string }[]
   related: { href: string; label: string }[]
+  /** Optional long-form guide layout (currently /for/apps-with-payments). */
+  guide?: PlatformGuide
+  /** Optional sentence with markdown links, shown above the Related list. */
+  relatedNote?: string
 }
 
 const DIR = path.join(process.cwd(), 'src/content/platforms')

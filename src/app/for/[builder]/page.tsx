@@ -22,6 +22,18 @@ export async function generateMetadata({ params }: { params: Promise<{ builder: 
       description: platform.metaDescription,
       alternates: { canonical: url },
       openGraph: { title: platform.metaTitle, description: platform.metaDescription, url, siteName: 'PrivacyPage', type: 'article', images: rootOgImages },
+      // Guide pages set their own Twitter card so shared links show the page title, not the homepage copy.
+      ...(platform.guide
+        ? {
+            twitter: {
+              card: 'summary_large_image' as const,
+              title: platform.metaTitle,
+              description: platform.metaDescription,
+              images: rootOgImages,
+            },
+            keywords: [],
+          }
+        : {}),
     }
   }
   const page = getBuilderPage(builder)
