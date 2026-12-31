@@ -20,7 +20,7 @@ export function ErrorActions({ reset }: { reset: () => void }) {
         Home
       </a>
       <a href="/#generate" className={linkClass}>
-        Generate free
+        Preview free
       </a>
     </div>
   );

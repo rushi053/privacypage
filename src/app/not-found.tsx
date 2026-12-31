@@ -28,7 +28,7 @@ export default function NotFound() {
             href="/#generate"
             className="inline-flex items-center justify-center h-12 px-6 rounded-[8px] bg-[#0F5C63] text-white text-[16px] font-medium hover:bg-[#0B4A50]"
           >
-            Generate free
+            Preview free
           </Link>
           {links.map(([href, label]) => (
             <Link

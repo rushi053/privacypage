@@ -113,7 +113,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <span className="font-medium">Need a privacy policy?</span> Generate one for free in 60 seconds.
         </p>
         <Link href="/#generate" className="inline-flex items-center justify-center h-12 px-6 rounded-[8px] bg-[#0F5C63] text-white text-[16px] font-medium hover:bg-[#0B4A50] shrink-0">
-          Generate Free
+          Preview free
         </Link>
       </div>
 
