@@ -1,17 +1,17 @@
 {
   "slug": "apps-with-payments",
   "name": "App that takes payments",
-  "h1": "Privacy policy for apps that take payments (Stripe, Razorpay)",
-  "metaTitle": "Privacy Policy for Apps With Payments — Stripe & Processor Clauses | PrivacyPage",
-  "metaDescription": "When you charge through Stripe or Razorpay, the processor receives your customers’ payment data. What your privacy policy should say about payment processors.",
-  "answer": "If your app takes payments through a processor such as Stripe or Razorpay, your privacy policy should say that payment details are collected and processed by that provider, what transaction data you keep yourself, and link the provider’s privacy policy. Stripe’s own policy calls your customers “End Customers” when it processes their data for your business.",
+  "h1": "Privacy policy for apps that take payments",
+  "metaTitle": "Privacy Policy for Apps With Payments: Stripe & Razorpay",
+  "metaDescription": "See what your app's privacy policy should say about Stripe, Razorpay and other payment providers, with example clauses you can adapt.",
+  "answer": "If you are writing your app's own privacy policy and the app takes payments, say which payment provider handles them, such as Stripe or Razorpay, and what payment and billing data your app keeps, why, and for how long. Your policy describes your app. The provider's own policy describes the provider.",
   "templateAvailability": "general",
   "storeRule": {
-    "store": "Stripe",
-    "title": "Stripe Privacy Policy — End Customers",
+    "store": "Payments",
+    "title": "Stripe Privacy Policy: End Customers",
     "quote": "When you are not directly transacting with Stripe, but we receive your Personal Data to provide Services to a Business User, including when you make a purchase from a Business User on a Stripe Checkout page or receive payments or other services from a Business User, we refer to you as an “End Customer.”",
     "sourceUrl": "https://stripe.com/privacy",
-    "verifiedOn": "2026-10-30"
+    "verifiedOn": "2026-12-31"
   },
   "additionalRules": [
     {
@@ -45,12 +45,20 @@
   },
   "faqs": [
     {
-      "q": "Do I need to mention Stripe in my privacy policy?",
-      "a": "Naming your payment processor and linking its policy is the clearest way to disclose that third party, as both app stores ask you to disclose third-party sharing."
+      "q": "Do I need to mention Stripe or Razorpay in my privacy policy?",
+      "a": "Name the payment provider your app uses and link to its privacy policy. Apple asks apps to clearly disclose where personal data will be shared with third parties, and Google Play asks your policy to explain the type of parties with whom user data is shared. This is not legal advice."
     },
     {
-      "q": "Does PrivacyPage use a payment processor?",
-      "a": "Yes. PrivacyPage takes payments through Razorpay."
+      "q": "Where can I find Stripe's privacy policy?",
+      "a": "Stripe publishes it at https://stripe.com/privacy. That policy describes how Stripe handles data. If you are writing the privacy policy for your own app, you still need to describe what your app does with payment and billing data."
+    },
+    {
+      "q": "How do I contact Stripe about privacy?",
+      "a": "Stripe's privacy policy lists privacy contacts, including privacy@stripe.com. If you paid a business that uses Stripe, Stripe says you should contact that business to exercise your rights. PrivacyPage does not handle requests to Stripe."
+    },
+    {
+      "q": "What should my app's privacy policy say about billing data?",
+      "a": "Describe the billing data your app actually keeps, such as the amount, date, payment status, email or billing contact details, and say why you keep it and for how long. If card details are entered directly with your payment provider and your app never receives them, say what your app does receive instead. This is not legal advice."
     }
   ],
   "related": [
@@ -63,8 +71,375 @@
       "label": "GDPR privacy policy"
     },
     {
+      "href": "/compliance/dpdp",
+      "label": "DPDP Act privacy notice (India)"
+    },
+    {
+      "href": "/for/ios-app",
+      "label": "Privacy policy for iOS / App Store"
+    },
+    {
+      "href": "/for/android-app",
+      "label": "Privacy policy for Android / Google Play"
+    },
+    {
+      "href": "/for/sign-in-with-apple",
+      "label": "Privacy policy for Sign in with Apple"
+    },
+    {
       "href": "/for",
       "label": "Privacy policy by platform"
     }
-  ]
+  ],
+  "guide": {
+    "eyebrow": "Payments · Developer guide",
+    "updatedOn": "2026-12-31",
+    "sourcesCheckedOn": "2026-12-31",
+    "publishedOn": "2026-10-30",
+    "sidebar": "Starts from our general app policy. In the wizard, select “Payment Info” if your app collects payment details, and “Stripe / Payments” under third-party services. Then check that the generated policy names the provider you actually use, such as Stripe or Razorpay.",
+    "officialLinks": {
+      "before": "Looking for Stripe's or Razorpay's own policy? Read the ",
+      "links": [
+        {
+          "href": "https://stripe.com/privacy",
+          "label": "Stripe privacy policy"
+        },
+        {
+          "href": "https://razorpay.com/privacy-policy/",
+          "label": "Razorpay privacy policy"
+        }
+      ],
+      "between": " or the ",
+      "after": "."
+    },
+    "sections": [
+      {
+        "title": "What your app's privacy policy should say about payments",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Your app's privacy policy should tell users which provider handles their payments, what payment and billing data the app itself collects or keeps, why, for how long, and how users can ask about their data."
+          },
+          {
+            "type": "p",
+            "text": "Use this checklist as a starting point, and keep only the items that match how your app actually works:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Which provider processes payments.** Name it, for example Stripe or Razorpay, or Apple or Google if purchases go through in-app purchase or Google Play's billing system.",
+              "**What data the provider receives.** Describe it in plain words, based on the provider's own privacy policy and your integration.",
+              "**What your app keeps.** List the payment and billing details your app stores itself, such as order records, receipts or subscription status.",
+              "**Why.** Give the purpose for each kind of data, such as fulfilling orders, sending receipts, handling refunds or preventing fraud.",
+              "**How long.** Say how long you keep payment records, or the criteria you use to decide.",
+              "**User requests.** Explain how users can ask to access or delete their data, and which records you may keep after a deletion request, and why.",
+              "**Contact.** Give a contact for privacy questions.",
+              "**Provider policy.** Link to the provider's privacy policy so users can read how the provider handles their data."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "What Stripe, Razorpay and app stores receive",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Your payment provider has its own privacy policy, which describes what the provider collects and why. Your app's policy describes what your app does. The table below summarises what each provider's own pages say, checked on 31 December 2026. It is not a complete list, and what your app receives depends on your integration."
+          },
+          {
+            "type": "table",
+            "caption": "Payment providers and app stores: data described in their own documentation. Checked 31 December 2026.",
+            "columns": [
+              "Provider",
+              "Data the provider receives",
+              "Data your app may receive or keep",
+              "Purposes the provider describes",
+              "Source"
+            ],
+            "rows": [
+              {
+                "provider": "Stripe",
+                "receives": [
+                  "Stripe calls customers who pay a business through Stripe “End Customers”.",
+                  "For transactions, Stripe describes “Transaction Data”, which may include name, email address, contact number, billing and shipping address, payment method information such as card or bank details, amount and date of purchase, payment status, subscription status, and refund or chargeback information.",
+                  "Stripe may also collect information entered into a checkout form even if the customer does not complete it.",
+                  "For payments that need Strong Customer Authentication, Stripe says it collects device and browser information."
+                ],
+                "app": [
+                  "Stripe says the business the customer pays also receives Transaction Data.",
+                  "What your app stores from that data depends on your integration."
+                ],
+                "purposes": [
+                  "Processing payments, calculating sales tax, and handling invoices, bills and disputes.",
+                  "Where allowed, Stripe also uses End Customer data for its own purposes, such as security, improving its services, and preventing fraud and loss."
+                ],
+                "sources": [
+                  {
+                    "href": "https://stripe.com/privacy",
+                    "label": "Stripe privacy policy"
+                  }
+                ]
+              },
+              {
+                "provider": "Razorpay",
+                "receives": [
+                  "Razorpay says it stores customer information such as an address, mobile number, third-party wallet details, card details and email addresses when payments are made through Razorpay checkouts.",
+                  "Razorpay also says it records activity such as browser type, IP address and location."
+                ],
+                "app": [
+                  "Razorpay's payments API describes a payment record that includes the customer's email address and contact number, the payment method, and, for card payments, the cardholder name, the last 4 digits of the card, the card network and type. For UPI payments it includes the customer's UPI ID.",
+                  "What your app stores depends on your integration."
+                ],
+                "purposes": [
+                  "Razorpay lists purposes including processing payments, keeping the service safe and secure, and detecting and preventing errors, fraud and other criminal activity."
+                ],
+                "sources": [
+                  {
+                    "href": "https://razorpay.com/privacy-policy/",
+                    "label": "Razorpay privacy policy"
+                  },
+                  {
+                    "href": "https://razorpay.com/docs/api/payments/entity/",
+                    "label": "Razorpay payments entity"
+                  }
+                ]
+              },
+              {
+                "provider": "Apple In-App Purchase",
+                "receives": [
+                  "Apple says In-App Purchase handles end-to-end payment processing, and that customers add a payment method when they create an Apple Account."
+                ],
+                "app": [
+                  "Apple says that if your app uses a payment service, the payment information is entered outside your app, and you as the developer never have access to it, it is not collected and does not need to be disclosed in your App Store privacy details.",
+                  "Apple lists purchase history as a separate data type."
+                ],
+                "purposes": [
+                  "Apple describes handling payment processing for purchases."
+                ],
+                "sources": [
+                  {
+                    "href": "https://developer.apple.com/in-app-purchase/",
+                    "label": "Apple In-App Purchase"
+                  },
+                  {
+                    "href": "https://developer.apple.com/app-store/app-privacy-details/",
+                    "label": "Apple app privacy details"
+                  }
+                ]
+              },
+              {
+                "provider": "Google Play's billing system",
+                "receives": [
+                  "Google Play's Data safety guidance uses a payment service such as Google Play's billing system as an example of a service that collects data, such as a credit card number, in connection with processing financial transactions."
+                ],
+                "app": [
+                  "Google says you don't need to declare collection of that data if your app never accesses it, the payment service collects it directly from the user, and that collection is governed by the service's terms.",
+                  "Google also says to consider whether your app collects other financial information, like purchase history, and whether it receives data from the payment service, for example for risk and anti-fraud purposes."
+                ],
+                "purposes": [
+                  "Processing payment transactions."
+                ],
+                "sources": [
+                  {
+                    "href": "https://support.google.com/googleplay/android-developer/answer/10787469",
+                    "label": "Google Play Data safety"
+                  }
+                ]
+              }
+            ],
+            "note": "Disclose what your own app actually collects, receives and shares. A row here does not mean every item applies to your integration."
+          },
+          {
+            "type": "h3",
+            "text": "When is a payment provider a processor or a controller?"
+          },
+          {
+            "type": "p",
+            "text": "It depends on the provider and on the activity. Stripe says that, depending on the activity, it assumes the role of a data controller, a data processor, or both. Its [Privacy Center](https://stripe.com/legal/privacy-center) says Stripe's role depends on the product or service and the processing activity, and that Stripe may act as a controller for some activities and a processor for others, including within the same transaction."
+          },
+          {
+            "type": "p",
+            "text": "Stripe's privacy policy also says that business users are responsible for making disclosures about their own data collection and use. Razorpay's privacy policy, as checked on 31 December 2026, does not describe Razorpay as a controller or a processor, so check Razorpay's own terms for your account rather than assuming either role. Either way, describe what your app does with payment data in your own words."
+          }
+        ]
+      },
+      {
+        "title": "What to disclose about billing, subscriptions, refunds and retention",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Beyond naming the provider, describe the billing data your app keeps, how subscriptions and refunds use it, how long you keep it, and what happens when a user asks for deletion."
+          },
+          {
+            "type": "h3",
+            "text": "Billing data your app keeps"
+          },
+          {
+            "type": "p",
+            "text": "List the billing details your app stores, which may include the customer's name, email, billing address, order history, amount, payment status, and limited card details such as the last digits or card brand if your integration returns them. Say why you keep each one. If your app never receives card numbers, don't say that it stores them, and don't say that it never sees them unless that is true for your integration."
+          },
+          {
+            "type": "h3",
+            "text": "Subscriptions and recurring payments"
+          },
+          {
+            "type": "p",
+            "text": "If you bill on a recurring basis, say what you keep to manage the subscription, such as the plan, renewal dates and subscription status, and how users can cancel. Stripe includes subscription status in the Transaction Data it describes. If subscriptions are sold through the App Store or Google Play, the store handles the payment, so describe what your app receives about the subscription."
+          },
+          {
+            "type": "h3",
+            "text": "Refunds, disputes and fraud checks"
+          },
+          {
+            "type": "p",
+            "text": "If you use payment records to handle refunds, disputes or fraud checks, say so. Stripe says it uses Transaction Data for dispute handling and uses personal data to detect fraud, and that it may share fraud risk information with the businesses it serves. Razorpay lists detecting and preventing fraud among its purposes. Describe only the checks your app or its provider actually carries out."
+          },
+          {
+            "type": "h3",
+            "text": "Retention and deletion requests"
+          },
+          {
+            "type": "p",
+            "text": "Say how long you keep payment and billing records, or the criteria you use. Don't copy a period from a provider or another app. Some records may need to be kept after a user asks for deletion, for example for accounting, disputes or legal obligations. If that applies to you, say which records you keep and why."
+          },
+          {
+            "type": "p",
+            "text": "Apple's Guideline 5.1.1(i) says an app's privacy policy must explain its data retention and deletion policies and describe how a user can request deletion of their data. Google Play says that if you need to retain certain data for legitimate reasons such as security, fraud prevention or regulatory compliance, you must clearly inform users about your retention practices, for example in your privacy policy. Providers keep data too: Stripe says it may keep personal data after a transaction to meet legal, tax and accounting obligations and for fraud monitoring."
+          },
+          {
+            "type": "p",
+            "text": "For framework details, see our guides to [GDPR](/compliance/gdpr) and the [DPDP Act](/compliance/dpdp). If your app lets users create accounts, see [Sign in with Apple and account deletion](/for/sign-in-with-apple)."
+          }
+        ],
+        "sources": [
+          "https://developer.apple.com/app-store/review/guidelines/",
+          "https://support.google.com/googleplay/android-developer/answer/10144311",
+          "https://stripe.com/privacy",
+          "https://razorpay.com/privacy-policy/"
+        ]
+      },
+      {
+        "title": "What Apple App Store and Google Play expect",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Both stores expect your privacy policy to describe the data your app and its third parties handle, including payment data where it applies."
+          },
+          {
+            "type": "h3",
+            "text": "Apple App Store"
+          },
+          {
+            "type": "p",
+            "text": "Guideline 5.1.1(i) says all apps must link to their privacy policy in App Store Connect and within the app, and that the policy must identify what data the app collects, how it collects it, and all uses of that data. It also says the policy must explain retention and deletion policies and how a user can request deletion."
+          },
+          {
+            "type": "p",
+            "text": "Guideline 5.1.2(i) says you must clearly disclose where personal data will be shared with third parties, and obtain explicit permission before doing so, unless otherwise permitted by law. So disclosure and permission are separate points: naming a payment provider in your policy does not replace any permission the guideline asks for."
+          },
+          {
+            "type": "sources",
+            "links": [
+              {
+                "href": "https://developer.apple.com/app-store/review/guidelines/",
+                "label": "Apple App Review Guidelines"
+              }
+            ]
+          },
+          {
+            "type": "h3",
+            "text": "Google Play"
+          },
+          {
+            "type": "p",
+            "text": "Google Play lists financial and payment information as personal and sensitive user data. It requires a privacy policy that, together with any in-app disclosures, explains what user data your app collects and transmits, how it is used, and the type of parties with whom it is shared."
+          },
+          {
+            "type": "p",
+            "text": "Google Play also says the information in your Data safety section must consistently match your privacy policy disclosures. For payment services, its Data safety guidance says disclosure depends on your integration, as the table above describes."
+          },
+          {
+            "type": "sources",
+            "links": [
+              {
+                "href": "https://support.google.com/googleplay/android-developer/answer/10144311",
+                "label": "Google Play User Data policy"
+              },
+              {
+                "href": "https://support.google.com/googleplay/android-developer/answer/10787469",
+                "label": "Google Play Data safety"
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": "See also our guides for [iOS apps](/for/ios-app) and [Android apps](/for/android-app)."
+          }
+        ]
+      },
+      {
+        "title": "Example privacy policy clauses for app payments",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "These examples are illustrative starting points, not legal advice. Replace every [PLACEHOLDER] with facts about your app, and remove anything that doesn't match your integration."
+          },
+          {
+            "type": "clauses",
+            "items": [
+              {
+                "heading": "Payments processed by Stripe",
+                "text": "Payments in [APP NAME] are processed by Stripe. When you pay, you enter your payment details [WHERE THE CUSTOMER ENTERS THEM, FOR EXAMPLE ON A STRIPE CHECKOUT PAGE]. We receive [PAYMENT AND BILLING DATA YOUR APP RECEIVES FROM STRIPE] and use it to [PURPOSES, FOR EXAMPLE FULFILLING YOUR ORDER, SENDING RECEIPTS AND HANDLING REFUNDS]. We keep this data for [RETENTION PERIOD OR CRITERIA]. [IF YOU KEEP SOME RECORDS AFTER A DELETION REQUEST, SAY WHICH ONES AND WHY.] You can read Stripe's privacy policy at https://stripe.com/privacy."
+              },
+              {
+                "heading": "Payments processed by Razorpay",
+                "text": "Payments in [APP NAME] are processed by Razorpay. When you pay, you enter your payment details [WHERE THE CUSTOMER ENTERS THEM, FOR EXAMPLE IN RAZORPAY CHECKOUT]. We receive [PAYMENT AND BILLING DATA YOUR APP RECEIVES FROM RAZORPAY, FOR EXAMPLE THE AMOUNT, PAYMENT METHOD, YOUR EMAIL AND CONTACT NUMBER] and use it to [PURPOSES]. We keep this data for [RETENTION PERIOD OR CRITERIA]. [IF YOU KEEP SOME RECORDS AFTER A DELETION REQUEST, SAY WHICH ONES AND WHY.] You can read Razorpay's privacy policy at https://razorpay.com/privacy-policy/."
+              },
+              {
+                "heading": "Provider-neutral version",
+                "text": "We use [PAYMENT PROVIDER] to process payments in [APP NAME]. [PAYMENT PROVIDER] receives [DATA THE PROVIDER COLLECTS] to process your payment. We receive and keep [DATA YOUR APP KEEPS] for [PURPOSES]. We keep this data for [RETENTION PERIOD OR CRITERIA]. To ask about your data, contact us at [CONTACT EMAIL]. You can read [PAYMENT PROVIDER]'s privacy policy at [PROVIDER PRIVACY POLICY URL]."
+              }
+            ]
+          },
+          {
+            "type": "cta",
+            "href": "/#generate",
+            "label": "Preview your policy free"
+          }
+        ]
+      },
+      {
+        "title": "Where to link your privacy policy",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Link your privacy policy where people pay, and wherever the store you publish on asks for it."
+          },
+          {
+            "type": "ol",
+            "items": [
+              "**Checkout.** Link the policy from your checkout page or payment screen, so users can read it before they pay.",
+              "**Footer.** Link it from your site or app footer.",
+              "**Inside the app.** Apple says all apps must include a privacy policy link within the app in an easily accessible manner. Google Play says the policy must be accessible from within the app.",
+              "**App Store Connect.** Apple requires a privacy policy URL in the App Store Connect metadata field.",
+              "**Google Play Console.** Google Play requires a privacy policy link in the designated field in Play Console, and says the policy must be on an active, publicly accessible, non-geofenced URL that is not a PDF."
+            ]
+          },
+          {
+            "type": "sources",
+            "links": [
+              {
+                "href": "https://developer.apple.com/app-store/review/guidelines/",
+                "label": "Apple App Review Guidelines"
+              },
+              {
+                "href": "https://support.google.com/googleplay/android-developer/answer/10144311",
+                "label": "Google Play User Data policy"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

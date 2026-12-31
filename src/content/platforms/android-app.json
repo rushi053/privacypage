@@ -83,6 +83,10 @@
   ],
   "related": [
     {
+      "href": "/for/apps-with-payments",
+      "label": "Privacy policy for apps that take payments"
+    },
+    {
       "href": "/for/ios-app",
       "label": "Privacy policy for iOS / App Store"
     },
@@ -90,5 +94,6 @@
       "href": "/guides/app-rejected-privacy-policy",
       "label": "Fix a privacy policy rejection"
     }
-  ]
+  ],
+  "relatedNote": "If your app accepts payments, see [privacy disclosures for apps with payments](/for/apps-with-payments)."
 }

@@ -1436,6 +1436,7 @@ export const blogPosts: BlogPost[] = [
 </ul>
 
 <p>For each third party, include a link to their privacy policy.</p>
+<p>If your app takes payments, see <a href="/for/apps-with-payments">what to write about Stripe and Razorpay</a>.</p>
 
 <h3>5. User Rights Under DPDP Act</h3>
 <p>Indian users have the following rights:</p>
