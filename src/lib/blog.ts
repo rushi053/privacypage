@@ -2342,7 +2342,7 @@ export const blogPosts: BlogPost[] = [
 
 <h3>Use a Generator to Save Time</h3>
 
-<p>Writing a policy that covers both GDPR and CCPA from scratch takes hours. <a href="https://privacypage.io/#generate">PrivacyPage</a> generates a unified policy that covers both — just answer a few questions about your app or website, and drafts it in 60 seconds. Check it matches what your app actually does before you publish.</p>
+<p>Writing a policy that covers both GDPR and CCPA from scratch takes hours. <a href="https://privacypage.io/#generate">PrivacyPage</a> generates a unified policy that covers both — just answer a few questions about your app or website, and it drafts your policy in 60 seconds. Check it matches what your app actually does before you publish.</p>
 
 <h2>FAQ</h2>
 
