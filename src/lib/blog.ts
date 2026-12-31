@@ -12,7 +12,7 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     slug: 'free-privacy-policy-generator-ios-apps',
-    title: 'Privacy Policy Generator for iOS Apps (2026, Free Preview)',
+    title: 'Privacy Policy Generator for iOS Apps (Free Preview, 2026)',
     description: 'Learn why every iOS app needs a privacy policy, what Apple requires, and how to generate one in under 60 seconds with PrivacyPage and preview it for free.',
     date: '2026-02-01',
     readTime: '6 min read',
@@ -385,7 +385,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'free-privacy-policy-generator',
-    title: 'Privacy Policy Generator: Create Your Policy in Minutes (2026 Guide, Free Preview)',
+    title: 'Privacy Policy Generator with Free Preview (2026 Guide)',
     description: 'Need a privacy policy generator? Learn what your privacy policy must include for GDPR & CCPA compliance, and preview one free in minutes — no signup needed.',
     date: '2026-02-13',
     readTime: '8 min read',
@@ -584,7 +584,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'free-terms-of-service-generator',
-    title: 'Terms of Service Generator: Protect Your App or Website (2026, Free Preview)',
+    title: 'Terms of Service Generator with Free Preview (2026)',
     description: 'Create professional terms of service for your app or website in minutes. Learn what to include, common mistakes, and how to preview your ToS for free.',
     date: '2026-02-12',
     readTime: '7 min read',
@@ -757,7 +757,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'cookie-policy-guide',
-    title: 'Cookie Policy Guide: Do You Need One? (+ Generator with Free Preview)',
+    title: 'Cookie Policy Guide: Do You Need One? (2026)',
     description: 'Learn what a cookie policy is, when you need one, what to include, and how to generate a cookie policy for your website in minutes, with a free preview.',
     date: '2026-02-10',
     readTime: '6 min read',
