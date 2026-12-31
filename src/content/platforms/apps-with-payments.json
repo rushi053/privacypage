@@ -96,7 +96,7 @@
     "updatedOn": "2026-12-31",
     "sourcesCheckedOn": "2026-12-31",
     "publishedOn": "2026-10-30",
-    "sidebar": "Starts from our general app policy. In the wizard, select “Payment Info” if your app collects payment details, and “Stripe / Payments” under third-party services. Then check that the generated policy names the provider you actually use, such as Stripe or Razorpay.",
+    "sidebar": "Starts from our general app policy. In the wizard, select “Payment Info” if your app collects payment details, and “Stripe / Payments” (also works for Razorpay) under third-party services. Then check that the generated policy names the provider you actually use, such as Stripe or Razorpay.",
     "officialLinks": {
       "before": "Looking for Stripe's or Razorpay's own policy? Read the ",
       "links": [
@@ -122,7 +122,7 @@
           },
           {
             "type": "p",
-            "text": "Use this checklist as a starting point, and keep only the items that match how your app actually works:"
+            "text": "Keep only the checklist items that match how your app actually works:"
           },
           {
             "type": "ul",
@@ -144,7 +144,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Your payment provider has its own privacy policy, which describes what the provider collects and why. Your app's policy describes what your app does. The table below summarises what each provider's own pages say, checked on 31 December 2026. It is not a complete list, and what your app receives depends on your integration."
+            "text": "The table below summarizes what each provider's own pages say, checked on 31 December 2026. It is not a complete list, and what your app receives depends on your integration."
           },
           {
             "type": "table",
@@ -210,7 +210,7 @@
                   "Apple says In-App Purchase handles end-to-end payment processing, and that customers add a payment method when they create an Apple Account."
                 ],
                 "app": [
-                  "Apple says that if your app uses a payment service, the payment information is entered outside your app, and you as the developer never have access to it, it is not collected and does not need to be disclosed in your App Store privacy details.",
+                  "Apple says that if your app uses a payment service, the payment information is entered outside your app, and you as the developer never have access to it, then it is not collected and does not need to be disclosed in your App Store privacy details.",
                   "Apple lists purchase history as a separate data type."
                 ],
                 "purposes": [
@@ -248,18 +248,6 @@
               }
             ],
             "note": "Disclose what your own app actually collects, receives and shares. A row here does not mean every item applies to your integration."
-          },
-          {
-            "type": "h3",
-            "text": "When is a payment provider a processor or a controller?"
-          },
-          {
-            "type": "p",
-            "text": "It depends on the provider and on the activity. Stripe says that, depending on the activity, it assumes the role of a data controller, a data processor, or both. Its [Privacy Center](https://stripe.com/legal/privacy-center) says Stripe's role depends on the product or service and the processing activity, and that Stripe may act as a controller for some activities and a processor for others, including within the same transaction."
-          },
-          {
-            "type": "p",
-            "text": "Stripe's privacy policy also says that business users are responsible for making disclosures about their own data collection and use. Razorpay's privacy policy, as checked on 31 December 2026, does not describe Razorpay as a controller or a processor, so check Razorpay's own terms for your account rather than assuming either role. Either way, describe what your app does with payment data in your own words."
           }
         ]
       },
@@ -331,7 +319,7 @@
           },
           {
             "type": "p",
-            "text": "Guideline 5.1.1(i) says all apps must link to their privacy policy in App Store Connect and within the app, and that the policy must identify what data the app collects, how it collects it, and all uses of that data. It also says the policy must explain retention and deletion policies and how a user can request deletion."
+            "text": "Guideline 5.1.1(i) says all apps must link to their privacy policy in App Store Connect and within the app, and that the policy must identify what data the app collects, how it collects it, and all uses of that data."
           },
           {
             "type": "p",

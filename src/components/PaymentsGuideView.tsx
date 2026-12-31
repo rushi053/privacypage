@@ -89,7 +89,7 @@ function Block({ block, n }: { block: GuideBlock; n: number }) {
             <figure key={c.heading} className="relative rounded-[8px] border border-[#16181D]/10 bg-white p-6 md:p-8 bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_28px,rgba(22,24,29,0.04)_28px,rgba(22,24,29,0.04)_29px)]">
               <p className="font-[family-name:var(--f-mono)] text-[12px] text-[#0F5C63] mb-4">§ {n}.{i + 1} · {c.heading}</p>
               <p>{c.text}</p>
-              <figcaption className="mt-6 font-[family-name:var(--f-ui)] text-[12px] text-[#16181D]/60">Illustrative wording, not legal advice. Replace the placeholders and remove anything that does not match your integration.</figcaption>
+              <figcaption className="mt-6 font-[family-name:var(--f-ui)] text-[12px] text-[#16181D]/60">Illustrative wording, not legal advice.</figcaption>
             </figure>
           ))}
         </div>
